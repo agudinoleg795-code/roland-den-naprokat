@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>День напрокат — Roland Sample Studio</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --accent: #ff4757;
+      --accent2: #2ed573;
+      --text: #f1f2f6;
+      --muted: #a4b0be;
+      --border: #2f3542;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    header { max-width: 1100px; margin: 0 auto 20px; padding: 20px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); }
+    h1 { margin: 0 0 6px; font-size: 22px; color: #fff; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select, button { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border); background: #222736; color: #fff; font-size: 14px; cursor: pointer; }
+    button:hover { opacity: 0.9; }
+    .btn-play { background: var(--accent2); color: #000; font-weight: 700; border: none; }
+    .btn-wav { background: var(--accent); color: #fff; font-weight: 700; border: none; }
+    .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #2f3542; color: #7bed9f; margin-bottom: 8px; width: fit-content; }
+    .tag.band { background: rgba(255, 71, 87, 0.2); color: #ff6b81; }
+    .title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+    .actions { display: flex; gap: 8px; }
+    .actions button { flex: 1; }
+    .piano { max-width: 1100px; margin: 0 auto 20px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .keys { display: flex; gap: 4px; overflow-x: auto; padding-top: 8px; }
+    .key { flex: 1; min-width: 38px; height: 64px; background: #f1f2f6; color: #111; border-radius: 6px; font-weight: 700; font-size: 12px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; border: none; }
+    .key.sharp { background: #2f3542; color: #fff; height: 48px; }
+    .key:active { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎹 День напрокат — Roland Sample Studio</h1>
+    <p class="sub">Формат: <b>16-bit / 44.1 kHz Uncompressed PCM WAV</b>. Выберите ноту, прослушайте и скачайте файл.</p>
+    <div class="controls">
+      <label>Нота для WAV:
+        <select id="noteSelect">
+          <option value="130.81" data-name="C3" selected>C3 (До 1-й октавы)</option>
+          <option value="65.41" data-name="C2">C2 (Басовая октава)</option>
+          <option value="261.63" data-name="C4">C4 (Средняя октава)</option>
+          <option value="523.25" data-name="C5">C5 (Верхняя октава)</option>
+          <option value="110.00" data-name="A2">A2 (Ля большой)</option>
+          <option value="220.00" data-name="A3">A3 (Ля малой)</option>
+          <option value="164.81" data-name="E3">E3 (Ми — гитарный строй)</option>
+        </select>
+      </label>
+      <label>Длительность:
+        <select id="durSelect">
+          <option value="2.5">2.5 сек (Pluck / Короткий)</option>
+          <option value="4.0" selected>4.0 сек (Стандарт)</option>
+          <option value="6.0">6.0 сек (Длинный Pad)</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="piano">
+    <div style="font-size: 13px; color: var(--muted);">Активный тембр: <b id="activeName" style="color:#fff;">Crystal Pluck Arp</b></div>
+    <div class="keys" id="pianoKeys"></div>
+  </div>
+
+  <div class="grid" id="presetGrid"></div>
+  <script>
+    const PRESETS = [
+      { id: "DN_PluckArp", band: true, cat: "День напрокат • Ловлю момент", name: "Crystal Pluck Arp", desc: "Звонкий хрустальный щипок с дилэем для куплетов.", type: "pluck", wave: "sawtooth", cutoff: 3200, q: 4, detune: 12, drive: 0.1 },
+      { id: "DN_StadiumPad", band: true, cat: "День напрокат • А давай", name: "Stadium SuperSaw Pad", desc: "Широкий стадионный стерео-пэд для мощных припевов.", type: "pad", wave: "sawtooth", cutoff: 2400, q: 1.5, detune: 24, drive: 0.15 },
+      { id: "DN_RockPiano", band: true, cat: "День напрокат • А давай", name: "Emotional Rock Piano + Pad", desc: "Пробивное рок-пиано с теплым подкладом для лирических ям.", type: "keys", wave: "triangle", cutoff: 2800, q: 2, detune: 6, drive: 0.2 },
+      { id: "DN_NervyLead", band: true, cat: "День напрокат • Нервы кричат", name: "Aggressive Distortion Lead", desc: "Острый перегруженный синт-лид для альт-рок хуков.", type: "lead", wave: "sawtooth", cutoff: 3800, q: 7, detune: 15, drive: 0.65 },
+      { id: "DN_PulseBass", band: true, cat: "День напрокат • Целый год", name: "Modern Pulse / Gate Synth", desc: "Пульсирующий качающий синт-бас для драйвовых куплетов.", type: "pulse", wave: "square", cutoff: 1400, q: 5, detune: 10, drive: 0.35 },
+      { id: "DN_GlassIntro", band: true, cat: "День напрокат • Ломая стены", name: "Cold Glass Intro Pad", desc: "Стеклянный атмосферный перебор для напряженных вступлений.", type: "bell", wave: "sine", cutoff: 4500, q: 3, detune: 8, drive: 0.05 },
+      { id: "DN_LoFiBridge", band: true, cat: "День напрокат • Вот и всё", name: "Lo-Fi Filter Bridge Pad", desc: "Приглушенный мягкий подклад под тихий вокал в бридже.", type: "pad", wave: "triangle", cutoff: 750, q: 2, detune: 14, drive: 0.1 },
+      { id: "DN_PunchBass", band: true, cat: "День напрокат • Универсал", name: "Punchy Rock Synth Bass", desc: "Плотный синт-бас, заменяющий живую бас-гитару на сцене.", type: "bass", wave: "sawtooth", cutoff: 950, q: 4, detune: 5, drive: 0.4 },
+      { id: "DN_RockOrgan", band: true, cat: "День напрокат • Универсал", name: "Overdrive Rock Organ", desc: "Классический рок-орган с легким перегрузом для припевов.", type: "organ", wave: "square", cutoff: 2600, q: 2, detune: 9, drive: 0.5 },
+
+      { id: "ST_GtrLead", band: false, cat: "Студия • Лид", name: "Screaming Guitar-Synth Lead", desc: "Поющий сольный синт с драйвом вместо соло-гитары.", type: "lead", wave: "sawtooth", cutoff: 4200, q: 6, detune: 18, drive: 0.7 },
+      { id: "ST_80sLead", band: false, cat: "Студия • Лид", name: "80s Retro Chorus Lead", desc: "Ностальгический мелодичный лид в стиле классического синт-рока.", type: "lead", wave: "square", cutoff: 2900, q: 3, detune: 20, drive: 0.15 },
+      { id: "ST_MoogSub", band: false, cat: "Студия • Бас", name: "Analog Moog Sub-Bass", desc: "Жирный аналоговый саб-бас для плотного фундамента в зале.", type: "bass", wave: "sawtooth", cutoff: 620, q: 6, detune: 4, drive: 0.3 },
+      { id: "ST_FuzzBass", band: false, cat: "Студия • Бас", name: "Dirty Fuzz Rock Bass", desc: "Рычащий перегруженный бас для тяжелых гитарных риффов.", type: "bass", wave: "square", cutoff: 1600, q: 5, detune: 8, drive: 0.8 },
+      { id: "ST_DarkDrone", band: false, cat: "Студия • Атмосфера", name: "Cyberpunk Dark Drone", desc: "Мрачный гудящий подклад для интро и пауз.", type: "pad", wave: "sawtooth", cutoff: 820, q: 5, detune: 28, drive: 0.45 },
+      { id: "ST_EpicStrings", band: false, cat: "Студия • Оркестр", name: "Orchestral Epic Strings", desc: "Кинематографичные струнные для драматичных кульминаций.", type: "pad", wave: "sawtooth", cutoff: 2100, q: 1, detune: 22, drive: 0.1 },
+      { id: "ST_ChoirPad", band: false, cat: "Студия • Атмосфера", name: "Heavenly Choir Pad", desc: "Мягкий хоровой подклад для широты пространства.", type: "pad", wave: "triangle", cutoff: 1500, q: 3, detune: 16, drive: 0.05 },
+      { id: "ST_DX7Bell", band: false, cat: "Студия • Клавиши", name: "Vintage DX7 FM-Bell", desc: "Хрустальные колокольчики 80-х для красивых арпеджио.", type: "bell", wave: "sine", cutoff: 5000, q: 2, detune: 5, drive: 0.05 },
+      { id: "ST_Wurlitzer", band: false, cat: "Студия • Клавиши", name: "Warm Wurlitzer EP", desc: "Винтажное электропиано для уютных куплетов.", type: "keys", wave: "triangle", cutoff: 1900, q: 2, detune: 7, drive: 0.2 },
+      { id: "ST_SideArp", band: false, cat: "Студия • Арпеджио", name: "Trance-Rock Sidechain Arp", desc: "Качающий синт с эффектом пампинга под прямую бочку.", type: "pulse", wave: "sawtooth", cutoff: 3100, q: 5, detune: 18, drive: 0.25 },
+      { id: "ST_SubDrop", band: false, cat: "Студия • FX", name: "Stadium Impact & Sub-Drop", desc: "Мощный киношный удар с уходом в низ перед припевом.", type: "drop", wave: "sine", cutoff: 1200, q: 2, detune: 0, drive: 0.5 }
+    ];
+
+    let selectedPreset = PRESETS[0];
+    let liveCtx = null;
+
+    function makeDistortionCurve(amount) {
+      const k = amount * 100;
+      const n = 44100;
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function renderSynthGraph(ctx, preset, freq, duration) {
+      const now = ctx.currentTime;
+      const master = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(preset.cutoff, now);
+      filter.Q.setValueAtTime(preset.q, now);
+
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = makeDistortionCurve(preset.drive);
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const osc3 = ctx.createOscillator();
+
+      osc1.type = preset.wave;
+      osc2.type = preset.wave === "sine" ? "triangle" : "sawtooth";
+      osc3.type = "sine";
+
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq, now);
+      osc2.detune.setValueAtTime(preset.detune, now);
+      osc3.frequency.setValueAtTime(preset.type === "bell" ? freq * 3 : freq * 0.5, now);
+
+      if (preset.type === "drop") {
+        osc1.frequency.exponentialRampToValueAtTime(28, now + duration * 0.9);
+        osc2.frequency.exponentialRampToValueAtTime(28, now + duration * 0.9);
+      }
+
+      const g3 = ctx.createGain();
+      g3.gain.value = preset.type === "bell" ? 0.35 : 0.45;
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      osc3.connect(g3);
+      g3.connect(filter);
+
+      filter.connect(shaper);
+      shaper.connect(master);
+      master.connect(ctx.destination);
+
+      master.gain.setValueAtTime(0.001, now);
+      if (preset.type === "pad") {
+        master.gain.linearRampToValueAtTime(0.45, now + 0.45);
+        master.gain.setValueAtTime(0.45, now + duration - 0.6);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      } else if (preset.type === "pluck" || preset.type === "bell" || preset.type === "keys") {
+        master.gain.linearRampToValueAtTime(0.6, now + 0.015);
+        master.gain.exponentialRampToValueAtTime(0.001, now + Math.min(duration, 2.2));
+        filter.frequency.exponentialRampToValueAtTime(220, now + Math.min(duration, 1.8));
+      } else if (preset.type === "pulse") {
+        master.gain.linearRampToValueAtTime(0.55, now + 0.02);
+        const step = 0.25;
+        for (let t = 0; t < duration - 0.2; t += step) {
+          master.gain.setValueAtTime(0.55, now + t);
+          master.gain.exponentialRampToValueAtTime(0.08, now + t + step * 0.85);
+        }
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      } else {
+        master.gain.linearRampToValueAtTime(0.55, now + 0.03);
+        master.gain.setValueAtTime(0.5, now + duration - 0.3);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      }
+
+      osc1.start(now); osc2.start(now); osc3.start(now);
+      osc1.stop(now + duration); osc2.stop(now + duration); osc3.stop(now + duration);
+    }
+    function playPreview(preset, customFreq = null) {
+      selectedPreset = preset;
+      const parts = preset.cat.split("•");
+      document.getElementById("activeName").textContent = (parts[1] ? parts[1].trim() : preset.cat) + " — " + preset.name;
+      if (!liveCtx) liveCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (liveCtx.state === "suspended") liveCtx.resume();
+      const baseFreq = customFreq || parseFloat(document.getElementById("noteSelect").value);
+      renderSynthGraph(liveCtx, preset, baseFreq, 1.8);
+    }
+
+    async function downloadWav(preset) {
+      const noteEl = document.getElementById("noteSelect");
+      const freq = parseFloat(noteEl.value);
+      const noteName = noteEl.options[noteEl.selectedIndex].dataset.name;
+      const duration = parseFloat(document.getElementById("durSelect").value);
+      const sampleRate = 44100;
+
+      const offline = new OfflineAudioContext(2, Math.floor(sampleRate * duration), sampleRate);
+      renderSynthGraph(offline, preset, freq, duration);
+      const buffer = await offline.startRendering();
+
+      const wavBlob = audioBufferToWav16(buffer);
+      const url = URL.createObjectURL(wavBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = preset.id + "_" + noteName + ".wav";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function audioBufferToWav16(buffer) {
+      const numChannels = buffer.numberOfChannels;
+      const sampleRate = buffer.sampleRate;
+      const length = buffer.length * numChannels * 2;
+      const arrayBuffer = new ArrayBuffer(44 + length);
+      const view = new DataView(arrayBuffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + length, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, length, true);
+
+      const channels = [];
+      for (let i = 0; i < numChannels; i++) channels.push(buffer.getChannelData(i));
+
+      let offset = 44;
+      for (let i = 0; i < buffer.length; i++) {
+        for (let ch = 0; ch < numChannels; ch++) {
+          let sample = Math.max(-1, Math.min(1, channels[ch][i]));
+          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+          offset += 2;
+        }
+      }
+      return new Blob([arrayBuffer], { type: "audio/wav" });
+    }
+
+    const grid = document.getElementById("presetGrid");
+    PRESETS.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = '<div><span class="tag ' + (p.band ? "band" : "") + '">' + p.cat + '</span><div class="title">' + p.name + '</div><div class="desc">' + p.desc + '</div></div><div class="actions"><button class="btn-play">▶ Слушать</button><button class="btn-wav">⬇ WAV 16-bit</button></div>';
+      card.querySelector(".btn-play").onclick = () => playPreview(p);
+      card.querySelector(".btn-wav").onclick = () => downloadWav(p);
+      grid.appendChild(card);
+    });
+
+    const NOTES = [
+      { n: "C3", f: 130.81, s: false }, { n: "C#3", f: 138.59, s: true },
+      { n: "D3", f: 146.83, s: false }, { n: "D#3", f: 155.56, s: true },
+      { n: "E3", f: 164.81, s: false }, { n: "F3", f: 174.61, s: false },
+      { n: "F#3", f: 185.00, s: true }, { n: "G3", f: 196.00, s: false },
+      { n: "G#3", f: 207.65, s: true }, { n: "A3", f: 220.00, s: false },
+      { n: "A#3", f: 233.08, s: true }, { n: "B3", f: 246.94, s: false },
+      { n: "C4", f: 261.63, s: false }
+    ];
+    const keysBox = document.getElementById("pianoKeys");
+    NOTES.forEach(note => {
+      const btn = document.createElement("button");
+      btn.className = "key" + (note.s ? " sharp" : "");
+      btn.textContent = note.n;
+      btn.onclick = () => playPreview(selectedPreset, note.f);
+      keysBox.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
