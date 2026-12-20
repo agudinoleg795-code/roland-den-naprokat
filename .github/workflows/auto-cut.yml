@@ -1,0 +1,90 @@
+name: Auto Cut Samples for Roland
+
+on:
+  push:
+    paths:
+      - 'tracks/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cut-audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python & Audio Tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install librosa soundfile numpy
+
+      - name: Auto-detect and slice samples
+        run: |
+          python3 - << 'EOF'
+          import os, glob, json
+          import numpy as np
+          import librosa
+          import soundfile as sf
+
+          os.makedirs("samples", exist_ok=True)
+          sr = 44100
+          manifest = []
+
+          files = sorted(glob.glob("tracks/*.*"))
+          for idx, path in enumerate(files, 1):
+              try:
+                  y, _ = librosa.load(path, sr=sr, mono=False)
+                  if y.ndim == 1:
+                      y = np.vstack([y, y])
+                  y_mono = librosa.to_mono(y)
+
+                  # Находим самые яркие музыкальные фрагменты и атаки
+                  onset_env = librosa.onset.onset_strength(y=y_mono, sr=sr)
+                  peaks = librosa.util.peak_pick(onset_env, pre_max=30, post_max=30, pre_avg=50, post_avg=50, delta=0.5, wait=sr//512*3)
+                  times = librosa.frames_to_time(peaks, sr=sr)
+
+                  # Всегда берем вступление (0.5 - 4.0 сек) + до 6 лучших моментов из трека
+                  cut_points = [0.2] + [float(t) for t in times[:6]]
+                  base_name = f"Track{idx}"
+
+                  for s_idx, start in enumerate(cut_points, 1):
+                      dur = 3.5
+                      s_sample = int(start * sr)
+                      e_sample = int((start + dur) * sr)
+                      if e_sample > y.shape[1]:
+                          continue
+                      clip = y[:, s_sample:e_sample].copy()
+
+                      # Плавный fade-in / fade-out (20 мс) без щелчков
+                      fade = int(0.02 * sr)
+                      clip[:, :fade] *= np.linspace(0, 1, fade)
+                      clip[:, -fade:] *= np.linspace(1, 0, fade)
+
+                      # Нормализация под -1 dB
+                      peak_val = np.max(np.abs(clip))
+                      if peak_val > 0.01:
+                          clip = clip / peak_val * 0.89
+
+                      out_name = f"{base_name}_Cut{s_idx}.wav"
+                      out_path = os.path.join("samples", out_name)
+                      sf.write(out_path, clip.T, sr, subtype='PCM_16')
+                      manifest.append({
+                          "file": f"samples/{out_name}",
+                          "name": f"{base_name} • Фрагмент #{s_idx} ({start:.1f}с)"
+                      })
+              except Exception as e:
+                  print(f"Skip {path}: {e}")
+
+          with open("samples/list.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit cut WAV samples
+        run: |
+          git config user.name "AutoSampleBot"
+          git config user.email "bot@https://github.com"
+          git add samples/
+          git commit -m "Auto-cut WAV samples for Roland" || exit 0
+          git push
