@@ -109,6 +109,13 @@
   <div class="grid" id="presetGrid"></div>
   <script>
     const PRESETS = [
+      { id: "PAD_AirMist", group: "studio", cat: "Лёгкий фон • Воздух", name: "Airy Morning Mist Pad", desc: "Невесомый воздушный подклад для вступлений и тихих куплетов.", type: "softpad", wave: "sine", cutoff: 1400, q: 1.0, detune: 10, drive: 0.0 },
+      { id: "PAD_WarmSilk", group: "studio", cat: "Лёгкий фон • Тепло", name: "Warm Velvet Silk Pad", desc: "Мягкий бархатный фон без резких верхов, не мешает вокалу.", type: "softpad", wave: "triangle", cutoff: 950, q: 1.2, detune: 14, drive: 0.0 },
+      { id: "PAD_DreamCloud", group: "studio", cat: "Лёгкий фон • Атмосфера", name: "Dreamy Cloud Horizon", desc: "Плавный мечтательный подклад для лирических баллад и ям.", type: "softpad", wave: "sine", cutoff: 1800, q: 1.5, detune: 18, drive: 0.0 },
+      { id: "PAD_GlassBreath", group: "studio", cat: "Лёгкий фон • Прозрачность", name: "Crystal Breath Pad", desc: "Тонкий прозрачный фон с лёгким верхним переливом.", type: "softpad", wave: "triangle", cutoff: 2200, q: 2.0, detune: 12, drive: 0.0 },
+      { id: "PAD_DeepCalm", group: "studio", cat: "Лёгкий фон • Глубина", name: "Deep Calm Ocean Pad", desc: "Спокойный глубокий подклад для заполнения пауз между фразами.", type: "softpad", wave: "sine", cutoff: 680, q: 1.0, detune: 16, drive: 0.0 },
+      { id: "PAD_TapeHalo", group: "studio", cat: "Лёгкий фон • Винтаж", name: "Analog Tape Halo Pad", desc: "Тёплый аналоговый фон с мягким плавающим оттенком.", type: "softpad", wave: "triangle", cutoff: 1250, q: 1.8, detune: 22, drive: 0.02 },
+
       { id: "DJ_BabyScratch", group: "dj", cat: "DJ Микшер • Скретч", name: "DJ Baby Scratch (Винил туда-сюда)", desc: "Классическое ритмичное кручение пластинки рукой вперед-назад.", type: "dj_baby", wave: "sawtooth", cutoff: 3400, q: 5, detune: 8, drive: 0.45 },
       { id: "DJ_ChirpCut", group: "dj", cat: "DJ Микшер • Кроссфейдер", name: "DJ Chirp & Flare Fader Cut", desc: "Резкие чирпы и нарезка звука кроссфейдером с виниловым треском.", type: "dj_chirp", wave: "square", cutoff: 4200, q: 6, detune: 12, drive: 0.55 },
       { id: "DJ_Spinback", group: "dj", cat: "DJ Микшер • Реверс", name: "DJ Vinyl Backspin (Обратная раскрутка)", desc: "Резкий разгон пластинки назад с характерным свистом в питче.", type: "dj_backspin", wave: "sawtooth", cutoff: 4800, q: 4, detune: 15, drive: 0.35 },
@@ -268,6 +275,15 @@
         osc2.frequency.exponentialRampToValueAtTime(28, now + duration * 0.9);
         master.gain.linearRampToValueAtTime(0.65, now + 0.02);
         master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      } else if (preset.type === "softpad") {
+        osc2.type = "sine";
+        osc3.type = "triangle";
+        osc3.frequency.setValueAtTime(freq * 2, now);
+        g3.gain.value = 0.14;
+        master.gain.linearRampToValueAtTime(0.32, now + 0.75);
+        master.gain.setValueAtTime(0.32, now + duration - 0.85);
+        master.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    
       } else if (preset.type === "pad") {
         master.gain.linearRampToValueAtTime(0.45, now + 0.45);
         master.gain.setValueAtTime(0.45, now + duration - 0.6);
