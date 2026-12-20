@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>16-bit WAV Sample Pack — Для реального синтезатора</title>
+  <title>16-bit WAV Pack — Все 7 треков</title>
   <style>
     :root {
       --glass: rgba(255, 255, 255, 0.05);
@@ -13,26 +13,26 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text); padding: 20px;
-      background: radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.2), transparent 40%),
-                  radial-gradient(circle at 85% 30%, rgba(255, 71, 87, 0.2), transparent 45%), #080a0f;
-      background-attachment: fixed;
+      margin: 0; min-height: 100vh; color: var(--text); padding: 16px;
+      background: radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.18), transparent 40%),
+                  radial-gradient(circle at 85% 30%, rgba(255, 71, 87, 0.18), transparent 45%), #080a0f;
     }
     .box {
-      max-width: 920px; margin: 0 auto; padding: 22px; border-radius: 16px;
-      background: var(--glass); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      max-width: 940px; margin: 0 auto; padding: 20px; border-radius: 16px;
+      background: var(--glass); border: 1px solid var(--border);
     }
-    h1 { margin: 0 0 6px; font-size: 20px; }
-    h2 { margin: 20px 0 10px; font-size: 15px; color: #70e1ff; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+    h1 { margin: 0 0 6px; font-size: 19px; }
+    h2 { margin: 18px 0 10px; font-size: 14px; color: #70e1ff; border-bottom: 1px solid var(--border); padding-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
     select, button {
       padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px; cursor: pointer;
     }
     select option { background: #141824; color: #fff; }
     button:hover { background: rgba(255, 255, 255, 0.16); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
     .card {
       padding: 14px; border-radius: 12px; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04); display: flex; flex-direction: column; justify-content: space-between;
@@ -43,22 +43,22 @@
     .btn-play { background: rgba(46, 213, 115, 0.22); border-color: rgba(46, 213, 115, 0.5); color: #7bed9f; font-weight: 700; flex: 1; }
     .btn-wav { background: rgba(0, 210, 255, 0.22); border-color: rgba(0, 210, 255, 0.5); color: #70e1ff; font-weight: 700; flex: 1; }
     .status {
-      margin-top: 16px; padding: 10px 14px; border-radius: 10px;
-      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #d1d8e0;
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #d1d8e0;
     }
   </style>
 </head>
 <body>
   <div class="box">
-    <h1>🎛️ Пак семплов 16-bit / 44.1 kHz WAV для реального синтезатора</h1>
-    <p class="sub">Семплы без гитар и перегруза — настроены под тембры твоих песен. Формат экспорта: строго <b>16-bit PCM WAV (44100 Hz)</b>.</p>
+    <h1>🎛️ Пак семплов 16-bit / 44.1 kHz WAV (Все 7 треков)</h1>
+    <p class="sub">Плотные аналоговые SuperSaw-пэды, лиды и точные фразы без писка и зависаний. Формат: <b>16-bit PCM WAV (44100 Hz)</b>.</p>
 
     <div class="controls">
       <label>Темп лупов (BPM):
         <select id="bpmSelect">
-          <option value="125">125 BPM</option>
-          <option value="130">130 BPM</option>
-          <option value="135" selected>135 BPM (Как в треках)</option>
+          <option value="128">128 BPM</option>
+          <option value="132">132 BPM</option>
+          <option value="136" selected>136 BPM (Оригинал)</option>
           <option value="140">140 BPM</option>
         </select>
       </label>
@@ -70,13 +70,13 @@
       </label>
     </div>
 
-    <h2>1. Одиночные ноты (One-Shots, нота C) — играть самому по клавишам</h2>
+    <h2>1. Одиночные тембры из 7 песен (One-Shots, нота C) — играть самому</h2>
     <div class="grid" id="oneshotsGrid"></div>
 
-    <h2>2. Готовые лупы и DJ-дорожки (Loops / Phrases) — запуск с одной кнопки</h2>
+    <h2>2. Готовые фразы и лупы из 7 песен — запуск с одной кнопки</h2>
     <div class="grid" id="loopsGrid"></div>
 
-    <div class="status" id="statusBox">Готово. Нажми «Слушать» для проверки или «Скачать WAV» для загрузки в синтезатор.</div>
+    <div class="status" id="statusBox">Готово. Выбери тембр или фразу из любого из 7 треков.</div>
   </div>
   <script>
     let liveCtx = null;
@@ -89,108 +89,133 @@
       return liveCtx;
     }
 
-    // 1. Одиночные ноты (One-Shots в ноте C) для раскидки по клавиатуре синта
+    // 7 жирных синтезаторных тембров (One-Shots в ноте C) по всем 7 твоим песням
     const ONESHOTS = [
       {
-        id: "1_Intro_Air_Lead_C5",
-        title: "Intro Air Lead (Нота C5)",
-        desc: "Высокий воздушный синт-свист из вступления 3-го и 7-го треков с мягким вибрато.",
-        freq: 523.25,
-        dur: 1.8,
-        cutoff: 2800,
-        attack: 0.12,
-        release: 0.6,
-        vibrato: 5,
+        id: "1_Track1_Epic_Strings_C4",
+        title: "Трек 1: Я строю забор (Epic Pad C4)",
+        desc: "Широкий, плотный аналоговый пэд/брасс из припева и проигрыша.",
+        freq: 261.63,
+        dur: 2.0,
+        cutoff: 1900,
+        attack: 0.18,
+        release: 0.5,
+        vibrato: 3,
         waves: [
-          { type: "sine", detune: 0, gain: 0.6 },
-          { type: "triangle", detune: 4, gain: 0.25 }
+          { type: "sawtooth", detune: -14, gain: 0.25 },
+          { type: "sawtooth", detune: 0, gain: 0.3 },
+          { type: "sawtooth", detune: 14, gain: 0.25 },
+          { type: "triangle", detune: 0, mult: 0.5, gain: 0.35 }
         ]
       },
       {
-        id: "2_Warm_Verse_Pad_C4",
-        title: "Warm Verse Pad (Нота C4)",
-        desc: "Теплый широкий синт-подклад из куплетов (Трек 2, 3, 6) без резких верхов.",
+        id: "2_Track2_Dark_Verse_Pad_C4",
+        title: "Трек 2: Не всё так просто (Dark Pad C4)",
+        desc: "Глубокий, бархатный пэд из куплета с мягким срезом верхних частот.",
         freq: 261.63,
         dur: 2.2,
-        cutoff: 1300,
-        attack: 0.3,
-        release: 0.8,
-        vibrato: 3,
+        cutoff: 1100,
+        attack: 0.32,
+        release: 0.6,
+        vibrato: 2,
         waves: [
-          { type: "triangle", detune: -10, gain: 0.4 },
-          { type: "triangle", detune: 10, gain: 0.4 },
+          { type: "triangle", detune: -10, gain: 0.45 },
+          { type: "triangle", detune: 10, gain: 0.45 },
+          { type: "sine", detune: 0, mult: 0.5, gain: 0.4 }
+        ]
+      },
+      {
+        id: "3_Track3_Intro_Air_Lead_C5",
+        title: "Трек 3: А давай как будто просто (Intro Lead C5)",
+        desc: "Высокий атмосферный свист/лид из самого начала трека (0:00–0:03).",
+        freq: 523.25,
+        dur: 2.0,
+        cutoff: 2600,
+        attack: 0.15,
+        release: 0.5,
+        vibrato: 5.5,
+        waves: [
+          { type: "sine", detune: 0, gain: 0.55 },
+          { type: "triangle", detune: 5, gain: 0.3 },
+          { type: "sawtooth", detune: -6, gain: 0.12 }
+        ]
+      },
+      {
+        id: "4_Track4_Nerves_Pulse_C3",
+        title: "Трек 4: Нервы кричат (Dark Synth C3)",
+        desc: "Напряженный, пробивной синтезатор из ямы и переходов.",
+        freq: 130.81,
+        dur: 1.2,
+        cutoff: 1650,
+        attack: 0.02,
+        release: 0.35,
+        vibrato: 0,
+        waves: [
+          { type: "sawtooth", detune: -8, gain: 0.35 },
+          { type: "sawtooth", detune: 8, gain: 0.35 },
+          { type: "square", detune: 0, mult: 0.5, gain: 0.25 }
+        ]
+      },
+      {
+        id: "5_Track5_Den_Naprokat_Lead_C4",
+        title: "Трек 5: День напрокат (Melody Lead C4)",
+        desc: "Яркий, мелодичный синтезаторный плак/лид основного мотива.",
+        freq: 261.63,
+        dur: 1.4,
+        cutoff: 2900,
+        attack: 0.02,
+        release: 0.45,
+        vibrato: 4,
+        waves: [
+          { type: "sawtooth", detune: -6, gain: 0.3 },
+          { type: "triangle", detune: 6, gain: 0.4 },
+          { type: "sine", detune: 0, mult: 2, gain: 0.2 }
+        ]
+      },
+      {
+        id: "6_Track6_Ice_Pad_C4",
+        title: "Трек 6: В ледовой спячке (Ice Pad C4)",
+        desc: "Холодный, стеклянный атмосферный пэд с прозрачным верхом.",
+        freq: 261.63,
+        dur: 2.2,
+        cutoff: 2400,
+        attack: 0.28,
+        release: 0.65,
+        vibrato: 3.5,
+        waves: [
+          { type: "sine", detune: -8, gain: 0.4 },
+          { type: "triangle", detune: 8, mult: 2, gain: 0.25 },
           { type: "sawtooth", detune: 0, gain: 0.15 }
         ]
       },
       {
-        id: "3_Glass_Pluck_C4",
-        title: "Glass Synth Pluck (Нота C4)",
-        desc: "Звонкий короткий синт-колокольчик для мелодий и переборов (Трек 2, 5).",
-        freq: 261.63,
-        dur: 1.0,
-        cutoff: 3200,
-        attack: 0.01,
-        release: 0.5,
+        id: "7_Track7_Break_Walls_Synth_C3",
+        title: "Трек 7: Ломая стены (Power Synth C3)",
+        desc: "Мощный, жирный синт-подклад и суб-лид для плотных частей.",
+        freq: 130.81,
+        dur: 1.8,
+        cutoff: 1500,
+        attack: 0.06,
+        release: 0.45,
         vibrato: 0,
         waves: [
-          { type: "sine", detune: 0, gain: 0.55 },
-          { type: "triangle", detune: 3, mult: 2, gain: 0.25 }
-        ]
-      },
-      {
-        id: "4_Clean_Synth_Sub_C2",
-        title: "Clean Synth Sub (Нота C2)",
-        desc: "Плотный, округлый низкий синт-бас для фундамента без гитарного перегруза.",
-        freq: 65.41,
-        dur: 1.4,
-        cutoff: 600,
-        attack: 0.03,
-        release: 0.4,
-        vibrato: 0,
-        waves: [
-          { type: "sine", detune: 0, gain: 0.7 },
-          { type: "triangle", detune: 0, mult: 2, gain: 0.2 }
+          { type: "sawtooth", detune: -12, gain: 0.35 },
+          { type: "sawtooth", detune: 12, gain: 0.35 },
+          { type: "sine", detune: 0, mult: 0.5, gain: 0.45 }
         ]
       }
     ];
 
-    // 2. Готовые лупы и DJ-дорожки для запуска с одной клавиши/пэда
+    // 7 готовых лупов и DJ-дорожек по мотивам всех 7 треков
     const LOOPS = [
-      {
-        id: "Loop_1_Intro_Melody",
-        title: "Луп 1: Вступительная мелодия",
-        desc: "Готовая фраза высоким воздушным синтом в стиле вступления 3-го и 7-го треков (1 такт)."
-      },
-      {
-        id: "Loop_2_Verse_Pad_Chords",
-        title: "Луп 2: Аккордовый подклад (Am - F)",
-        desc: "Плавный, заполняющий синт-пэд из куплетов для фоновой гармонии (2 такта)."
-      },
-      {
-        id: "Loop_3_DJ_Scratch_Stop",
-        title: "DJ-дорожка 3: Скретч + Tape Stop",
-        desc: "Резкий виниловый диджей-скретч с торможением пластинки для переходов (1 такт)."
-      },
-      {
-        id: "Loop_4_Pulse_Arp",
-        title: "Луп 4: Ритмичный синт-перебор",
-        desc: "Пульсирующее арпеджио 16-ми нотами в духе проигрышей (1 такт)."
-      }
+      { id: "Loop_1_Zabor", title: "Луп 1: Я строю забор (Припевный пэд)", desc: "Широкая аккордовая прогрессия Am - F - C - G (2 такта)." },
+      { id: "Loop_2_Ne_Vse_Tak_Prosto", title: "Луп 2: Не всё так просто (Куплетный пэд)", desc: "Мягкий минорный подклад Em - C (2 такта)." },
+      { id: "Loop_3_Intro_Air", title: "Луп 3: А давай как будто просто (Вступление)", desc: "Высокий протяжный синт-свист с подъездом ноты (1 такт)." },
+      { id: "Loop_4_Nerves_Arp", title: "Луп 4: Нервы кричат (Пульс из ямы)", desc: "Напряженный ритмичный синт-перебор 16-ми нотами (1 такт)." },
+      { id: "Loop_5_Den_Naprokat", title: "Луп 5: День напрокат (Мелодия)", desc: "Запоминающийся мелодический ход синт-лидом (1 такт)." },
+      { id: "Loop_6_Ice_Sleep", title: "Луп 6: В ледовой спячке (Холодный фон)", desc: "Стеклянный атмосферный перебор с легким дилеем (2 такта)." },
+      { id: "Loop_7_DJ_Scratch_Walls", title: "Луп 7: Ломая стены + DJ Scratch", desc: "Мощный синт-акцент с виниловым скретчем и остановкой (1 такт)." }
     ];
-    function createReverb(ctx, seconds = 1.6) {
-      const len = Math.floor(ctx.sampleRate * seconds);
-      const imp = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = imp.getChannelData(ch);
-        for (let i = 0; i < len; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
-        }
-      }
-      const conv = ctx.createConvolver();
-      conv.buffer = imp;
-      return conv;
-    }
-
     function renderOneShot(ctx, item, startTime, customFreq = null, customDur = null) {
       const freq = customFreq || item.freq;
       const dur = customDur || item.dur;
@@ -199,14 +224,14 @@
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(item.cutoff, startTime);
-      filter.Q.value = 1.6;
+      filter.Q.value = 1.5;
 
       const atk = Math.min(item.attack, dur * 0.35);
       const rel = item.release;
 
       out.gain.setValueAtTime(0.0001, startTime);
-      out.gain.linearRampToValueAtTime(0.55, startTime + atk);
-      out.gain.setValueAtTime(0.5, startTime + dur);
+      out.gain.linearRampToValueAtTime(0.45, startTime + atk);
+      out.gain.setValueAtTime(0.42, startTime + dur);
       out.gain.exponentialRampToValueAtTime(0.0001, startTime + dur + rel);
 
       let lfo = null, lfoGain = null;
@@ -235,94 +260,151 @@
         osc.stop(startTime + dur + rel + 0.05);
       });
 
-      const rev = createReverb(ctx, 1.4);
-      const dry = ctx.createGain();
+      // Легкий аналоговый дилей вместо тяжелого реверба (не виснет)
+      const delay = ctx.createDelay(0.5);
+      delay.delayTime.value = 0.24;
+      const fb = ctx.createGain();
+      fb.gain.value = 0.25;
       const wet = ctx.createGain();
-      dry.gain.value = 0.82;
-      wet.gain.value = 0.28;
+      wet.gain.value = 0.22;
 
       filter.connect(out);
-      out.connect(dry);
-      out.connect(rev);
-      rev.connect(wet);
-      dry.connect(ctx.destination);
+      out.connect(ctx.destination);
+
+      out.connect(delay);
+      delay.connect(fb);
+      fb.connect(delay);
+      delay.connect(wet);
       wet.connect(ctx.destination);
 
       return dur + rel + 0.1;
     }
-
     function renderLoopPhrase(ctx, loopId, bpm, startTime) {
       const beat = 60 / bpm;
 
-      if (loopId === "Loop_1_Intro_Melody") {
-        // Вступительная высокая мелодия (1 такт = 4 доли)
-        const leadPreset = ONESHOTS[0];
-        const notes = [
-          { f: 659.25, t: 0, d: beat * 1.3 },
-          { f: 587.33, t: beat * 1.5, d: beat * 0.45 },
-          { f: 523.25, t: beat * 2.0, d: beat * 0.9 },
-          { f: 493.88, t: beat * 3.0, d: beat * 0.9 }
+      if (loopId === "Loop_1_Zabor") {
+        // Трек 1: Широкий припевный пэд Am - F - C - G (2 такта = 8 долей)
+        const p = ONESHOTS[0];
+        const chords = [
+          [220.00, 261.63, 329.63], // Am
+          [174.61, 220.00, 261.63], // F
+          [261.63, 329.63, 392.00], // C
+          [196.00, 246.94, 293.66]  // G
         ];
-        notes.forEach(n => renderOneShot(ctx, leadPreset, startTime + n.t, n.f, n.d));
-        return beat * 4;
-      }
-
-      if (loopId === "Loop_2_Verse_Pad_Chords") {
-        // Широкий аккордовый подклад Am -> F (2 такта = 8 долей)
-        const padPreset = ONESHOTS[1];
-        const amChord = [220.00, 261.63, 329.63];
-        const fChord = [174.61, 220.00, 261.63];
-        amChord.forEach(f => renderOneShot(ctx, padPreset, startTime, f, beat * 3.7));
-        fChord.forEach(f => renderOneShot(ctx, padPreset, startTime + beat * 4, f, beat * 3.7));
+        chords.forEach((ch, idx) => {
+          ch.forEach(f => renderOneShot(ctx, p, startTime + idx * beat * 2, f, beat * 1.85));
+        });
         return beat * 8;
       }
 
-      if (loopId === "Loop_3_DJ_Scratch_Stop") {
-        // Резкий DJ-скретч + торможение пластинки Tape Stop (1 такт = 4 доли)
+      if (loopId === "Loop_2_Ne_Vse_Tak_Prosto") {
+        // Трек 2: Глубокий минорный куплетный подклад Em - C (2 такта = 8 долей)
+        const p = ONESHOTS[1];
+        const em = [164.81, 196.00, 246.94];
+        const c = [130.81, 164.81, 261.63];
+        em.forEach(f => renderOneShot(ctx, p, startTime, f, beat * 3.8));
+        c.forEach(f => renderOneShot(ctx, p, startTime + beat * 4, f, beat * 3.8));
+        return beat * 8;
+      }
+
+      if (loopId === "Loop_3_Intro_Air") {
+        // Трек 3: Высокий вступительный синт-свист с подъездом B4 -> E5 (1 такт = 4 доли)
         const dur = beat * 4;
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = "triangle";
+        filter.type = "lowpass";
+        filter.frequency.value = 2400;
+
+        osc.frequency.setValueAtTime(493.88, startTime); // B4
+        osc.frequency.exponentialRampToValueAtTime(659.25, startTime + beat * 0.6); // E5
+        osc.frequency.setValueAtTime(659.25, startTime + beat * 2.8);
+        osc.frequency.exponentialRampToValueAtTime(587.33, startTime + dur); // D5
+
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(0.45, startTime + 0.2);
+        gain.gain.setValueAtTime(0.4, startTime + dur - 0.3);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + dur + 0.05);
+        return dur;
+      }
+
+      if (loopId === "Loop_4_Nerves_Arp") {
+        // Трек 4: Напряженный пульс 16-ми нотами в Dm (1 такт = 4 доли)
+        const p = ONESHOTS[3];
+        const seq = [146.83, 174.61, 220.00, 174.61, 146.83, 174.61, 233.08, 220.00];
+        const step = beat / 2;
+        for (let i = 0; i < 8; i++) {
+          renderOneShot(ctx, p, startTime + i * step, seq[i], step * 0.7);
+        }
+        return beat * 4;
+      }
+
+      if (loopId === "Loop_5_Den_Naprokat") {
+        // Трек 5: Яркая мелодия мотива День напрокат в Am (1 такт = 4 доли)
+        const p = ONESHOTS[4];
+        const melody = [
+          { f: 440.00, t: 0, d: beat * 0.8 },          // A4
+          { f: 523.25, t: beat * 1.0, d: beat * 0.8 }, // C5
+          { f: 493.88, t: beat * 2.0, d: beat * 0.8 }, // B4
+          { f: 392.00, t: beat * 3.0, d: beat * 0.9 }  // G4
+        ];
+        melody.forEach(m => renderOneShot(ctx, p, startTime + m.t, m.f, m.d));
+        return beat * 4;
+      }
+
+      if (loopId === "Loop_6_Ice_Sleep") {
+        // Трек 6: Холодный атмосферный перебор в ледовой спячке (2 такта = 8 долей)
+        const p = ONESHOTS[5];
+        const notes = [329.63, 493.88, 659.25, 493.88, 293.66, 440.00, 587.33, 440.00];
+        notes.forEach((f, i) => {
+          renderOneShot(ctx, p, startTime + i * beat, f, beat * 0.9);
+        });
+        return beat * 8;
+      }
+
+      if (loopId === "Loop_7_DJ_Scratch_Walls") {
+        // Трек 7: Мощный синт-удар + DJ Scratch & Tape Stop (1 такт = 4 доли)
+        const dur = beat * 4;
+        renderOneShot(ctx, ONESHOTS[6], startTime, 130.81, beat * 1.5);
+
         const osc = ctx.createOscillator();
         const filter = ctx.createBiquadFilter();
         const gain = ctx.createGain();
 
         osc.type = "sawtooth";
         filter.type = "bandpass";
-        filter.frequency.value = 1100;
+        filter.frequency.value = 1150;
         filter.Q.value = 2.5;
 
-        // Кривая скретча туда-сюда и плавный спад скорости в конце
-        const t0 = startTime;
-        osc.frequency.setValueAtTime(140, t0);
-        osc.frequency.exponentialRampToValueAtTime(780, t0 + beat * 0.4);
-        osc.frequency.exponentialRampToValueAtTime(190, t0 + beat * 0.8);
-        osc.frequency.exponentialRampToValueAtTime(920, t0 + beat * 1.25);
-        osc.frequency.exponentialRampToValueAtTime(260, t0 + beat * 1.7);
-        osc.frequency.setValueAtTime(440, t0 + beat * 2.0);
-        osc.frequency.exponentialRampToValueAtTime(45, t0 + dur);
+        const t0 = startTime + beat * 1.5;
+        const sDur = beat * 2.5;
+        osc.frequency.setValueAtTime(160, t0);
+        osc.frequency.exponentialRampToValueAtTime(840, t0 + sDur * 0.25);
+        osc.frequency.exponentialRampToValueAtTime(200, t0 + sDur * 0.5);
+        osc.frequency.exponentialRampToValueAtTime(620, t0 + sDur * 0.7);
+        osc.frequency.exponentialRampToValueAtTime(45, t0 + sDur);
 
         gain.gain.setValueAtTime(0.001, t0);
-        gain.gain.linearRampToValueAtTime(0.55, t0 + 0.03);
-        gain.gain.setValueAtTime(0.55, t0 + dur - 0.15);
-        gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+        gain.gain.linearRampToValueAtTime(0.5, t0 + 0.03);
+        gain.gain.setValueAtTime(0.45, t0 + sDur - 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + sDur);
 
         osc.connect(filter);
         filter.connect(gain);
         gain.connect(ctx.destination);
-
         osc.start(t0);
-        osc.stop(t0 + dur + 0.02);
+        osc.stop(t0 + sDur + 0.02);
         return dur;
       }
 
-      if (loopId === "Loop_4_Pulse_Arp") {
-        // Ритмичный синт-перебор 16-ми нотами (1 такт = 4 доли)
-        const pluckPreset = ONESHOTS[2];
-        const seq = [220.00, 261.63, 329.63, 440.00, 329.63, 261.63, 293.66, 392.00];
-        const step = beat / 2;
-        for (let i = 0; i < 8; i++) {
-          renderOneShot(ctx, pluckPreset, startTime + i * step, seq[i], step * 0.75);
-        }
-        return beat * 4;
-      }
       return beat * 4;
     }
 
@@ -375,7 +457,8 @@
         totalDur = item.dur + item.release + 0.2;
       } else {
         const beat = 60 / bpm;
-        totalDur = item.id === "Loop_2_Verse_Pad_Chords" ? beat * 8 : beat * 4;
+        const twoBarLoops = ["Loop_1_Zabor", "Loop_2_Ne_Vse_Tak_Prosto", "Loop_6_Ice_Sleep"];
+        totalDur = twoBarLoops.includes(item.id) ? beat * 8 : beat * 4;
       }
 
       const offCtx = new OfflineAudioContext(numCh, Math.ceil(sr * totalDur), sr);
