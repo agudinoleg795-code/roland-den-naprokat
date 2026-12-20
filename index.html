@@ -3,54 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Original Synth & Vinyl Scratch — 16-bit WAV</title>
+  <title>День Напрокат — Synth & DJ Sample Station (16-bit WAV)</title>
   <style>
     :root {
       --glass: rgba(255, 255, 255, 0.05);
+      --glass-strong: rgba(255, 255, 255, 0.09);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8f9fa;
       --muted: rgba(255, 255, 255, 0.65);
+      --accent: #70e1ff;
+      --green: #7bed9f;
+      --pink: #ff6b81;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
       margin: 0; min-height: 100vh; color: var(--text); padding: 14px;
-      background: radial-gradient(circle at 15% 20%, rgba(0, 210, 255, 0.18), transparent 40%),
-                  radial-gradient(circle at 85% 30%, rgba(255, 71, 87, 0.18), transparent 45%), #080a0f;
+      background: radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.16), transparent 42%),
+                  radial-gradient(circle at 85% 25%, rgba(255, 71, 87, 0.15), transparent 45%), #080a0f;
     }
     .box {
-      max-width: 920px; margin: 0 auto; padding: 18px; border-radius: 16px;
+      max-width: 960px; margin: 0 auto; padding: 18px; border-radius: 18px;
       background: var(--glass); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
-    h1 { margin: 0 0 6px; font-size: 19px; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: 0.2px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.4; }
+    .loader-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px; background: rgba(0, 210, 255, 0.08);
+      border: 1px dashed rgba(112, 225, 255, 0.45); margin-bottom: 14px;
+    }
+    .loader-info { font-size: 12px; color: #d8f3ff; line-height: 1.4; flex: 1; min-width: 240px; }
+    .btn-upload {
+      padding: 10px 16px; border-radius: 10px; border: 1px solid rgba(112, 225, 255, 0.6);
+      background: rgba(0, 210, 255, 0.24); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn-upload:hover { background: rgba(0, 210, 255, 0.36); }
     .top-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
       padding: 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
-    input[type="file"], select, button {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px; cursor: pointer;
+    label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); display: flex; flex-direction: column; gap: 5px; }
+    select, button, input[type="number"], input[type="range"] {
+      border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px;
     }
+    select, button { padding: 9px 12px; cursor: pointer; }
     select option { background: #141824; color: #fff; }
     button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
-    button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    button:disabled { opacity: 0.38; cursor: not-allowed; }
+    .stem-status-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
+    }
+    .badge {
+      font-size: 11px; padding: 5px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .badge.ok { border-color: rgba(46, 213, 115, 0.5); color: var(--green); background: rgba(46, 213, 115, 0.1); }
+    .badge button { padding: 2px 7px; font-size: 11px; border-radius: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
     .card {
       padding: 14px; border-radius: 14px; border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04); display: flex; flex-direction: column; justify-content: space-between;
     }
-    .card-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: #70e1ff; }
+    .card-title { font-weight: 700; font-size: 14px; margin-bottom: 5px; color: var(--accent); }
     .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
     .time-row { display: flex; gap: 6px; margin-bottom: 12px; align-items: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
     .time-row input {
-      width: 64px; padding: 6px; border-radius: 8px; border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 12px;
+      width: 62px; padding: 6px; background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 12px;
     }
     .btns { display: flex; gap: 8px; }
-    .btn-play { background: rgba(46, 213, 115, 0.22); border-color: rgba(46, 213, 115, 0.5); color: #7bed9f; font-weight: 700; flex: 1; }
-    .btn-wav { background: rgba(0, 210, 255, 0.22); border-color: rgba(0, 210, 255, 0.5); color: #70e1ff; font-weight: 700; flex: 1; }
+    .btn-play { background: rgba(46, 213, 115, 0.22); border-color: rgba(46, 213, 115, 0.5); color: var(--green); font-weight: 700; flex: 1; }
+    .btn-wav { background: rgba(0, 210, 255, 0.22); border-color: rgba(0, 210, 255, 0.5); color: var(--accent); font-weight: 700; flex: 1; }
     .status {
       margin-top: 14px; padding: 10px 14px; border-radius: 10px;
       background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: #d1d8e0;
@@ -59,21 +85,47 @@
 </head>
 <body>
   <div class="box">
-    <h1>🎛️ Чистый Фон, Вставка и Скретч пластинки (16-bit WAV)</h1>
-    <p class="sub">Mid-Side очистка убирает вокал и ударные из центра, оставляя чистый стерео-синт и живой виниловый скретч.</p>
+    <h1>🎛️ День Напрокат — Станция чистых стемов (16-bit WAV)</h1>
+    <p class="sub">Готовые пресеты по трекам: убирает артефакты разделителя («бульканье»), восстанавливает объём из оригинала и готовит WAV для синтезатора.</p>
+
+    <div class="loader-bar">
+      <div class="loader-info">
+        <b>Шаг 1.</b> Выдели сразу все свои аудиофайлы (оригиналы + стемы) — программа сама разложит их по 5 трекам.
+      </div>
+      <input type="file" id="batchInput" accept="audio/*" multiple hidden />
+      <input type="file" id="singleSlotInput" accept="audio/*" hidden />
+      <button class="btn-upload" id="batchBtn">📂 Выбрать все треки и стемы</button>
+    </div>
 
     <div class="top-bar">
-      <label>Выбери трек (1 из 7):
-        <input type="file" id="trackInput" accept="audio/*" />
+      <label>Готовый трек (пресет):
+        <select id="presetSelect">
+          <option value="adavai">1. День Напрокат — А давай</option>
+          <option value="votivse">2. День Напрокат — Вот и всё</option>
+          <option value="lovlyu">3. День Напрокат — Ловлю момент</option>
+          <option value="yaidu">4. День Напрокат — Я иду, смотри...</option>
+          <option value="djnew">5. Новый трек — DJ-крутилка (Заготовка)</option>
+        </select>
       </label>
+
+      <label>Очистка артефактов разделителя:
+        <select id="cleanModeSelect">
+          <option value="soft">Мягкая (сохранить яркость)</option>
+          <option value="studio" selected>Студийная (убрать бульканье + хорус)</option>
+          <option value="deep">Глубокая (плотный аналог + срез верхов)</option>
+        </select>
+      </label>
+
       <label>Темп скретча (BPM):
         <select id="bpmSelect">
+          <option value="120">120 BPM</option>
           <option value="128">128 BPM</option>
           <option value="132">132 BPM</option>
-          <option value="136" selected>136 BPM (Оригинал)</option>
+          <option value="136" selected>136 BPM</option>
           <option value="140">140 BPM</option>
         </select>
       </label>
+
       <label>Каналы WAV:
         <select id="chSelect">
           <option value="2" selected>Stereo (2 канала)</option>
@@ -82,12 +134,17 @@
       </label>
     </div>
 
+    <div class="stem-status-row" id="stemBadges"></div>
+
     <div class="grid">
       <div class="card">
         <div>
-          <div class="card-title">1. ФОН (Чистый стерео-подклад)</div>
-          <div class="card-desc">Вырезает центр (вокал/барабаны) и делает бесшовный зацикленный синт-фон из трека.</div>
-          <div class="time-row">Старт (с): <input type="number" id="padStart" value="0.5" step="0.1" min="0"> Длина: <input type="number" id="padDur" value="2.5" step="0.1" min="0.5" max="6"></div>
+          <div class="card-title">1. ФОН (Бесшовный пэд / подклад)</div>
+          <div class="card-desc">Берёт чистый стем подклада, сглаживает артефакты разделителя и делает ровный зацикленный луп.</div>
+          <div class="time-row">
+            Старт (с): <input type="number" id="padStart" value="2.0" step="0.1" min="0">
+            Длина: <input type="number" id="padDur" value="3.0" step="0.1" min="0.5" max="8">
+          </div>
         </div>
         <div class="btns">
           <button class="btn-play" id="playPadBtn" disabled>▶ Слушать</button>
@@ -97,9 +154,12 @@
 
       <div class="card">
         <div>
-          <div class="card-title">2. ВСТАВКА (Чистый синт/проигрыш)</div>
-          <div class="card-desc">Очищенный синтезаторный мотив или атмосферный акцент без центрального вокала.</div>
-          <div class="time-row">Старт (с): <input type="number" id="leadStart" value="0.0" step="0.1" min="0"> Длина: <input type="number" id="leadDur" value="2.0" step="0.1" min="0.3" max="5"></div>
+          <div class="card-title">2. ВСТАВКА (Чистый синт / проигрыш)</div>
+          <div class="card-desc">Выделяет мелодический мотив или клавишный проигрыш, восстанавливая атаку и чистоту тембра.</div>
+          <div class="time-row">
+            Старт (с): <input type="number" id="leadStart" value="0.5" step="0.1" min="0">
+            Длина: <input type="number" id="leadDur" value="2.5" step="0.1" min="0.3" max="8">
+          </div>
         </div>
         <div class="btns">
           <button class="btn-play" id="playLeadBtn" disabled>▶ Слушать</button>
@@ -110,8 +170,10 @@
       <div class="card">
         <div>
           <div class="card-title">3. СКРЕТЧ ПЛАСТИНКИ (DJ Chirp Scratch)</div>
-          <div class="card-desc">Настоящий виниловый скретч туда-сюда с рубкой кроссфейдером по чистому фрагменту.</div>
-          <div class="time-row">Точка скретча (с): <input type="number" id="scratchStart" value="0.5" step="0.1" min="0"></div>
+          <div class="card-desc">Настоящий виниловый скретч туда-сюда с рубкой кроссфейдером по очищенному синтезатору.</div>
+          <div class="time-row">
+            Точка скретча (с): <input type="number" id="scratchStart" value="0.5" step="0.1" min="0">
+          </div>
         </div>
         <div class="btns">
           <button class="btn-play" id="playScratchBtn" disabled>▶ Слушать</button>
@@ -120,12 +182,65 @@
       </div>
     </div>
 
-    <div class="status" id="statusBox">Загрузи трек сверху — программа автоматически найдет лучшие точки и уберет вокал/барабаны.</div>
+    <div class="status" id="statusBox">Нажми «Выбрать все треки и стемы» сверху — программа автоматически подставит файлы в каждый из 5 треков.</div>
   </div>
   <script>
+    const PRESETS = {
+      adavai: {
+        title: "Den_Naprokat_A_Davai",
+        keywords: ["давай", "davai", "davay"],
+        bpm: 136,
+        padStart: 14.0, padDur: 3.5,
+        leadStart: 1.0, leadDur: 3.0,
+        scratchStart: 1.2,
+        cleanMode: "studio",
+        stems: { pad: null, lead: null, orig: null }
+      },
+      votivse: {
+        title: "Den_Naprokat_Vot_I_Vse",
+        keywords: ["вот", "всё", "все", "vot", "vse"],
+        bpm: 132,
+        padStart: 6.0, padDur: 3.5,
+        leadStart: 2.0, leadDur: 2.8,
+        scratchStart: 2.2,
+        cleanMode: "studio",
+        stems: { pad: null, lead: null, orig: null }
+      },
+      lovlyu: {
+        title: "Den_Naprokat_Lovlyu_Moment",
+        keywords: ["ловлю", "момент", "lovlyu", "moment"],
+        bpm: 136,
+        padStart: 8.0, padDur: 3.0,
+        leadStart: 1.5, leadDur: 2.5,
+        scratchStart: 1.6,
+        cleanMode: "soft",
+        stems: { pad: null, lead: null, orig: null }
+      },
+      yaidu: {
+        title: "Den_Naprokat_Ya_Idu_Smotri",
+        keywords: ["иду", "смотри", "idu", "smotri"],
+        bpm: 132,
+        padStart: 5.0, padDur: 3.5,
+        leadStart: 0.8, leadDur: 2.8,
+        scratchStart: 1.0,
+        cleanMode: "studio",
+        stems: { pad: null, lead: null, orig: null }
+      },
+      djnew: {
+        title: "New_Track_DJ_Scratch",
+        keywords: ["крутил", "dj", "новый", "new", "scratch", "скретч"],
+        bpm: 128,
+        padStart: 1.0, padDur: 3.0,
+        leadStart: 0.5, leadDur: 2.5,
+        scratchStart: 0.5,
+        cleanMode: "soft",
+        stems: { pad: null, lead: null, orig: null }
+      }
+    };
+
     let liveCtx = null;
-    let sourceBuffer = null;
-    let trackTitle = "Track";
+    let currentKey = "adavai";
+    let pendingSlot = null;
 
     function getLiveCtx() {
       if (!liveCtx || liveCtx.state === "closed") {
@@ -135,123 +250,166 @@
       return liveCtx;
     }
 
-    function setButtonsEnabled(enabled) {
+    function updateUIForPreset() {
+      const p = PRESETS[currentKey];
+      document.getElementById("bpmSelect").value = String(p.bpm);
+      document.getElementById("cleanModeSelect").value = p.cleanMode;
+      document.getElementById("padStart").value = p.padStart;
+      document.getElementById("padDur").value = p.padDur;
+      document.getElementById("leadStart").value = p.leadStart;
+      document.getElementById("leadDur").value = p.leadDur;
+      document.getElementById("scratchStart").value = p.scratchStart;
+
+      const badges = document.getElementById("stemBadges");
+      const slotNames = [
+        { key: "pad", label: "Стем 1: Фон/Пэд" },
+        { key: "lead", label: "Стем 2: Вставка/Синт" },
+        { key: "orig", label: "Оригинал (для объёма)" }
+      ];
+
+      badges.innerHTML = slotNames.map(s => {
+        const loaded = !!p.stems[s.key];
+        return `<div class="badge ${loaded ? "ok" : ""}">
+          <span>${loaded ? "✅" : "⚪"} ${s.label}</span>
+          <button onclick="pickSingleSlot('${s.key}')">${loaded ? "Заменить" : "Указать"}</button>
+        </div>`;
+      }).join("");
+
+      const hasAny = !!(p.stems.pad || p.stems.lead || p.stems.orig);
       ["playPadBtn", "dlPadBtn", "playLeadBtn", "dlLeadBtn", "playScratchBtn", "dlScratchBtn"].forEach(id => {
-        document.getElementById(id).disabled = !enabled;
+        document.getElementById(id).disabled = !hasAny;
       });
     }
 
-    function autoDetectSections(buffer) {
-      const sr = buffer.sampleRate;
-      const data = buffer.getChannelData(0);
-      const winSize = Math.floor(sr * 1.5);
-      const step = Math.floor(sr * 0.5);
+    window.pickSingleSlot = function(slotKey) {
+      pendingSlot = slotKey;
+      document.getElementById("singleSlotInput").click();
+    };
 
-      let bestPadTime = 0.2;
-      let minVariance = Infinity;
-      let bestLeadTime = 0.0;
-      let maxEnergy = 0;
+    document.getElementById("singleSlotInput").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file || !pendingSlot) return;
+      const ctx = getLiveCtx();
+      const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+      PRESETS[currentKey].stems[pendingSlot] = buf;
+      updateUIForPreset();
+      document.getElementById("statusBox").innerHTML = `✅ Файл <b>${file.name}</b> назначен в слот <b>${pendingSlot.toUpperCase()}</b>.`;
+      e.target.value = "";
+    });
 
-      for (let i = 0; i + winSize < data.length; i += step) {
-        let sumSq = 0;
-        let subEnergies = [];
-        const subStep = Math.floor(winSize / 6);
-
-        for (let s = 0; s < 6; s++) {
-          let subSq = 0;
-          const start = i + s * subStep;
-          for (let j = 0; j < subStep; j++) {
-            const v = data[start + j];
-            subSq += v * v;
-          }
-          const rms = Math.sqrt(subSq / subStep);
-          subEnergies.push(rms);
-          sumSq += subSq;
-        }
-
-        const totalRms = Math.sqrt(sumSq / winSize);
-        if (totalRms < 0.02) continue;
-
-        const mean = subEnergies.reduce((a, b) => a + b, 0) / 6;
-        const variance = subEnergies.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / 6;
-
-        if (variance < minVariance && totalRms > 0.04) {
-          minVariance = variance;
-          bestPadTime = i / sr;
-        }
-
-        if ((i / sr) < 25 && totalRms > maxEnergy) {
-          maxEnergy = totalRms;
-          bestLeadTime = i / sr;
-        }
-      }
-
-      document.getElementById("padStart").value = bestPadTime.toFixed(1);
-      document.getElementById("leadStart").value = bestLeadTime.toFixed(1);
-      document.getElementById("scratchStart").value = Math.min(bestLeadTime + 0.2, Math.max(0, buffer.duration - 2)).toFixed(1);
+    function detectRoleFromFileName(nameLower) {
+      if (nameLower.includes("pad") || nameLower.includes("фон") || nameLower.includes("подклад") || nameLower.includes("bass") || nameLower.includes("other")) return "pad";
+      if (nameLower.includes("synth") || nameLower.includes("синт") || nameLower.includes("lead") || nameLower.includes("piano") || nameLower.includes("клавиш") || nameLower.includes("встав")) return "lead";
+      if (nameLower.includes("orig") || nameLower.includes("ориг") || nameLower.includes("mix") || nameLower.includes("full") || nameLower.includes("трек")) return "orig";
+      return null;
     }
 
-    document.getElementById("trackInput").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
+    document.getElementById("batchBtn").onclick = () => document.getElementById("batchInput").click();
+
+    document.getElementById("batchInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
       const statusBox = document.getElementById("statusBox");
-      if (!file) return;
+      statusBox.innerHTML = `⏳ Загружаю и распределяю ${files.length} файлов...`;
+      const ctx = getLiveCtx();
+      let count = 0;
 
-      trackTitle = file.name.replace(/\.[^/.]+$/, "").replace(/\s+/g, "_");
-      statusBox.innerHTML = `⏳ Загружаю <b>${file.name}</b>...`;
-      setButtonsEnabled(false);
+      for (const file of files) {
+        try {
+          const low = file.name.toLowerCase();
+          let matchedKey = null;
+          for (const [k, preset] of Object.entries(PRESETS)) {
+            if (preset.keywords.some(kw => low.includes(kw))) {
+              matchedKey = k;
+              break;
+            }
+          }
+          if (!matchedKey) matchedKey = currentKey;
 
-      try {
-        const ab = await file.arrayBuffer();
-        const ctx = getLiveCtx();
-        sourceBuffer = await ctx.decodeAudioData(ab);
-        autoDetectSections(sourceBuffer);
-        setButtonsEnabled(true);
-        statusBox.innerHTML = `✅ Трек <b>${file.name}</b> готов. Вокал и ударные подавлены через Mid-Side.`;
-      } catch (err) {
-        statusBox.innerHTML = `❌ Ошибка чтения: ${err.message}`;
+          const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+          const p = PRESETS[matchedKey];
+          const explicitRole = detectRoleFromFileName(low);
+
+          if (explicitRole && !p.stems[explicitRole]) {
+            p.stems[explicitRole] = buf;
+          } else if (!p.stems.pad) {
+            p.stems.pad = buf;
+          } else if (!p.stems.lead) {
+            p.stems.lead = buf;
+          } else {
+            p.stems.orig = buf;
+          }
+          count++;
+        } catch (err) {
+          console.warn("Skip file:", file.name, err);
+        }
       }
+
+      updateUIForPreset();
+      statusBox.innerHTML = `✅ Загружено файлов: <b>${count}</b>. Выбирай любой из 5 треков сверху и нажимай «Слушать» или «Скачать WAV».`;
+      e.target.value = "";
     });
-    function extractCleanSynthSlice(ctx, startSec, durSec, makeSeamlessLoop = false, removeCenter = true) {
-      const sr = sourceBuffer.sampleRate;
-      const numCh = sourceBuffer.numberOfChannels;
-      const startSample = Math.min(Math.floor(startSec * sr), sourceBuffer.length - 1);
-      const lenSamples = Math.min(Math.floor(durSec * sr), sourceBuffer.length - startSample);
 
-      const outBuf = ctx.createBuffer(2, lenSamples, sr);
-      const fadeSamples = Math.min(Math.floor(sr * 0.045), Math.floor(lenSamples / 4));
-      let peak = 0;
+    document.getElementById("presetSelect").addEventListener("change", (e) => {
+      currentKey = e.target.value;
+      updateUIForPreset();
+    });
 
-      const srcL = sourceBuffer.getChannelData(0);
-      const srcR = numCh > 1 ? sourceBuffer.getChannelData(1) : srcL;
+    updateUIForPreset();
+
+    function getBestBufferForRole(role) {
+      const s = PRESETS[currentKey].stems;
+      if (role === "pad") return s.pad || s.lead || s.orig;
+      if (role === "lead") return s.lead || s.pad || s.orig;
+      return s.lead || s.pad || s.orig;
+    }
+
+    // Извлекает фрагмент стема, чистит артефакты разделителя и делает бесшовный луп
+    function buildCleanSlice(ctx, primaryBuf, origBuf, startSec, durSec, makeSeamlessLoop, mixOrigAmount) {
+      const sr = primaryBuf.sampleRate;
+      const numCh = primaryBuf.numberOfChannels;
+      const startSample = Math.min(Math.floor(startSec * sr), Math.max(0, primaryBuf.length - 100));
+      const lenSamples = Math.min(Math.floor(durSec * sr), primaryBuf.length - startSample);
+
+      const outBuf = ctx.createBuffer(2, Math.max(100, lenSamples), sr);
+      const fadeSamples = Math.min(Math.floor(sr * 0.06), Math.floor(lenSamples / 4));
+
+      const pL = primaryBuf.getChannelData(0);
+      const pR = numCh > 1 ? primaryBuf.getChannelData(1) : pL;
+
+      const hasOrig = origBuf && origBuf !== primaryBuf && origBuf.length > startSample + lenSamples;
+      const oL = hasOrig ? origBuf.getChannelData(0) : null;
+      const oR = hasOrig ? (origBuf.numberOfChannels > 1 ? origBuf.getChannelData(1) : oL) : null;
+
       const dstL = outBuf.getChannelData(0);
       const dstR = outBuf.getChannelData(1);
 
+      let peak = 0;
       for (let i = 0; i < lenSamples; i++) {
-        const l = srcL[startSample + i];
-        const r = srcR[startSample + i];
+        let sL = pL[startSample + i];
+        let sR = pR[startSample + i];
 
-        let outSampleL, outSampleR;
-        if (removeCenter && numCh > 1) {
-          const side = (l - r) * 0.92;
-          const mid = (l + r) * 0.06;
-          outSampleL = mid + side;
-          outSampleR = mid - side;
-        } else {
-          outSampleL = l;
-          outSampleR = r;
+        // Если подключён оригинал, мягко подмешиваем чистый стерео-объём (Side-канал) без центрального вокала
+        if (hasOrig && mixOrigAmount > 0) {
+          const ol = oL[startSample + i];
+          const or = oR[startSample + i];
+          const sideOrig = (ol - or) * 0.5;
+          sL += sideOrig * mixOrigAmount;
+          sR -= sideOrig * mixOrigAmount;
         }
 
         if (!makeSeamlessLoop) {
           const env = i < fadeSamples ? (i / fadeSamples) : (i > lenSamples - fadeSamples ? ((lenSamples - i) / fadeSamples) : 1);
-          outSampleL *= env;
-          outSampleR *= env;
+          sL *= env;
+          sR *= env;
         }
 
-        dstL[i] = outSampleL;
-        dstR[i] = outSampleR;
-        peak = Math.max(peak, Math.abs(outSampleL), Math.abs(outSampleR));
+        dstL[i] = sL;
+        dstR[i] = sR;
+        peak = Math.max(peak, Math.abs(sL), Math.abs(sR));
       }
 
+      // Бесшовная склейка начала и конца для зацикленного Фона (лупа)
       if (makeSeamlessLoop && lenSamples > fadeSamples * 2) {
         for (let i = 0; i < fadeSamples; i++) {
           const t = i / fadeSamples;
@@ -273,57 +431,100 @@
       return outBuf;
     }
 
-    function renderPadSection(ctx, startTime) {
-      const startSec = parseFloat(document.getElementById("padStart").value) || 0;
-      const durSec = parseFloat(document.getElementById("padDur").value) || 2.5;
-      const sliceBuf = extractCleanSynthSlice(ctx, startSec, durSec, true, true);
-
-      const src = ctx.createBufferSource();
-      src.buffer = sliceBuf;
+    // Цепочка студийной очистки от цифрового "бульканья" и песка разделителя
+    function connectDeArtifactChain(ctx, sourceNode, isPad) {
+      const mode = document.getElementById("cleanModeSelect").value;
 
       const hp = ctx.createBiquadFilter();
       hp.type = "highpass";
-      hp.frequency.value = 180;
+      hp.frequency.value = isPad ? 130 : 170;
 
+      // Подавляем резонансную "металлическую" середину, где живёт бульканье AI-разделителя
+      const deBubble = ctx.createBiquadFilter();
+      deBubble.type = "peaking";
+      deBubble.frequency.value = 2800;
+      deBubble.Q.value = 1.4;
+      deBubble.gain.value = mode === "soft" ? -2.5 : (mode === "studio" ? -5.0 : -7.5);
+
+      // Мягкий срез верхнего цифрового песка разделителя
       const lp = ctx.createBiquadFilter();
       lp.type = "lowpass";
-      lp.frequency.value = 3200;
+      lp.frequency.value = mode === "soft" ? 9500 : (mode === "studio" ? 6200 : 4200);
+      lp.Q.value = 0.7;
 
-      src.connect(hp);
-      hp.connect(lp);
-      lp.connect(ctx.destination);
+      // Тёплая аналоговая плотность нижней середины
+      const warmth = ctx.createBiquadFilter();
+      warmth.type = "lowshelf";
+      warmth.frequency.value = 260;
+      warmth.gain.value = isPad ? 3.0 : 1.8;
+
+      sourceNode.connect(hp);
+      hp.connect(deBubble);
+      deBubble.connect(lp);
+      lp.connect(warmth);
+
+      // Лёгкий стерео-хорус для восстановления живого объёма синтезатора
+      if (mode !== "soft") {
+        const delayL = ctx.createDelay();
+        const delayR = ctx.createDelay();
+        delayL.delayTime.value = 0.014;
+        delayR.delayTime.value = 0.021;
+
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = isPad ? 0.24 : 0.16;
+
+        const merger = ctx.createChannelMerger(2);
+        warmth.connect(delayL);
+        warmth.connect(delayR);
+        delayL.connect(merger, 0, 0);
+        delayR.connect(merger, 0, 1);
+        merger.connect(wetGain);
+
+        warmth.connect(ctx.destination);
+        wetGain.connect(ctx.destination);
+      } else {
+        warmth.connect(ctx.destination);
+      }
+    }
+
+    function renderPadSection(ctx, startTime) {
+      const primary = getBestBufferForRole("pad");
+      const orig = PRESETS[currentKey].stems.orig;
+      const startSec = parseFloat(document.getElementById("padStart").value) || 0;
+      const durSec = parseFloat(document.getElementById("padDur").value) || 3.0;
+
+      const sliceBuf = buildCleanSlice(ctx, primary, orig, startSec, durSec, true, 0.18);
+      const src = ctx.createBufferSource();
+      src.buffer = sliceBuf;
+      connectDeArtifactChain(ctx, src, true);
       src.start(startTime);
-
       return sliceBuf.duration;
     }
 
     function renderLeadSection(ctx, startTime) {
+      const primary = getBestBufferForRole("lead");
+      const orig = PRESETS[currentKey].stems.orig;
       const startSec = parseFloat(document.getElementById("leadStart").value) || 0;
-      const durSec = parseFloat(document.getElementById("leadDur").value) || 2.0;
-      const sliceBuf = extractCleanSynthSlice(ctx, startSec, durSec, false, true);
+      const durSec = parseFloat(document.getElementById("leadDur").value) || 2.5;
 
+      const sliceBuf = buildCleanSlice(ctx, primary, orig, startSec, durSec, false, 0.14);
       const src = ctx.createBufferSource();
       src.buffer = sliceBuf;
-
-      const hp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = 220;
-
-      src.connect(hp);
-      hp.connect(ctx.destination);
+      connectDeArtifactChain(ctx, src, false);
       src.start(startTime);
-
       return sliceBuf.duration;
     }
-    // Настоящий DJ Chirp/Transformer виниловый скретч с кроссфейдер-рубкой по чистому стерео-сигналу
+
+    // DJ Chirp / Transformer виниловый скретч по очищенному синтезатору
     function buildVinylScratchBuffer(ctx, startSec, bpm) {
-      const sr = sourceBuffer.sampleRate;
+      const primary = getBestBufferForRole("scratch");
+      const orig = PRESETS[currentKey].stems.orig;
+      const sr = primary.sampleRate;
       const beat = 60 / bpm;
       const totalDur = beat * 2;
       const outLen = Math.floor(sr * totalDur);
 
-      // Сначала очищаем кусок трека от вокала и ударных через Mid-Side
-      const cleanSrc = extractCleanSynthSlice(ctx, startSec, 1.5, false, true);
+      const cleanSrc = buildCleanSlice(ctx, primary, orig, startSec, 1.6, false, 0.12);
       const srcL = cleanSrc.getChannelData(0);
       const srcR = cleanSrc.getChannelData(1);
 
@@ -331,19 +532,18 @@
       const dstL = outBuf.getChannelData(0);
       const dstR = outBuf.getChannelData(1);
 
-      // Движение пластинки рукой (pos) + закрытие/открытие кроссфейдера диджея (fader)
       const movements = [
         { t: 0.00, pos: 0.00, fader: 1.0 },
-        { t: 0.12, pos: 0.18, fader: 1.0 }, // резкий рывок вперёд ("вжик")
-        { t: 0.15, pos: 0.16, fader: 0.0 }, // кроссфейдер закрыт (пауза перед возвратом)
-        { t: 0.26, pos: 0.02, fader: 0.0 }, // рука вернула пластинку назад
-        { t: 0.28, pos: 0.02, fader: 1.0 }, // кроссфейдер открыт
-        { t: 0.40, pos: 0.22, fader: 1.0 }, // второй рывок вперёд
-        { t: 0.52, pos: 0.01, fader: 1.0 }, // быстрый реверс назад с открытым фейдером ("вау-вик")
-        { t: 0.55, pos: 0.01, fader: 0.0 }, // короткая отсечка
-        { t: 0.62, pos: 0.03, fader: 1.0 }, // финальный вылет
-        { t: 0.85, pos: 0.35, fader: 1.0 }, // протяжка на скорости
-        { t: 1.00, pos: 0.38, fader: 0.0 }  // резкий виниловый стоп
+        { t: 0.12, pos: 0.18, fader: 1.0 },
+        { t: 0.15, pos: 0.16, fader: 0.0 },
+        { t: 0.26, pos: 0.02, fader: 0.0 },
+        { t: 0.28, pos: 0.02, fader: 1.0 },
+        { t: 0.40, pos: 0.22, fader: 1.0 },
+        { t: 0.52, pos: 0.01, fader: 1.0 },
+        { t: 0.55, pos: 0.01, fader: 0.0 },
+        { t: 0.62, pos: 0.03, fader: 1.0 },
+        { t: 0.85, pos: 0.35, fader: 1.0 },
+        { t: 1.00, pos: 0.38, fader: 0.0 }
       ];
 
       function evalMotion(normT) {
@@ -354,7 +554,6 @@
             const loc = (normT - a.t) / (b.t - a.t);
             const smooth = loc * loc * (3 - 2 * loc);
             const pos = a.pos + (b.pos - a.pos) * smooth;
-            // Кроссфейдер переключается резко с коротким сглаживанием 8 мс
             const fader = loc < 0.12 ? (a.fader + (b.fader - a.fader) * (loc / 0.12)) : b.fader;
             return { pos, fader };
           }
@@ -377,8 +576,7 @@
           sR = (srcR[i0] * (1 - frac) + srcR[i1] * frac) * fader;
         }
 
-        // Легкий виниловый песок/щелчок иглы для реализма пластинки
-        const crackle = (Math.random() > 0.996) ? (Math.random() * 0.12 - 0.06) * fader : 0;
+        const crackle = (Math.random() > 0.996) ? (Math.random() * 0.08 - 0.04) * fader : 0;
         dstL[i] = sL + crackle;
         dstR[i] = sR - crackle;
         peak = Math.max(peak, Math.abs(dstL[i]), Math.abs(dstR[i]));
@@ -398,11 +596,10 @@
       const bpm = parseInt(document.getElementById("bpmSelect").value, 10);
       const scratchBuf = buildVinylScratchBuffer(ctx, startSec, bpm);
 
-      // Резонансный виниловый фильтр, как на DJ-микшере
       const filter = ctx.createBiquadFilter();
       filter.type = "bandpass";
-      filter.frequency.value = 1250;
-      filter.Q.value = 0.85;
+      filter.frequency.value = 1350;
+      filter.Q.value = 0.8;
 
       const src = ctx.createBufferSource();
       src.buffer = scratchBuf;
@@ -412,6 +609,7 @@
 
       return scratchBuf.duration;
     }
+
     function audioBufferTo16BitWav(buffer) {
       const numCh = buffer.numberOfChannels;
       const sr = buffer.sampleRate;
@@ -449,15 +647,18 @@
     }
 
     async function exportSectionWav(mode) {
-      if (!sourceBuffer) return;
+      const primary = getBestBufferForRole(mode === "FON" ? "pad" : (mode === "VSTAVKA" ? "lead" : "scratch"));
+      if (!primary) return;
+
       const statusBox = document.getElementById("statusBox");
       const numCh = parseInt(document.getElementById("chSelect").value, 10);
       const bpm = parseInt(document.getElementById("bpmSelect").value, 10);
+      const trackTitle = PRESETS[currentKey].title;
       const sr = 44100;
 
       let dur = 2.0;
-      if (mode === "FON") dur = parseFloat(document.getElementById("padDur").value) || 2.5;
-      if (mode === "VSTAVKA") dur = parseFloat(document.getElementById("leadDur").value) || 2.0;
+      if (mode === "FON") dur = parseFloat(document.getElementById("padDur").value) || 3.0;
+      if (mode === "VSTAVKA") dur = parseFloat(document.getElementById("leadDur").value) || 2.5;
       if (mode === "SCRATCH") dur = (60 / bpm) * 2;
 
       statusBox.innerHTML = `⏳ Рендер <b>${trackTitle}_${mode}</b> в 16-bit / 44.1 kHz WAV...`;
@@ -476,25 +677,25 @@
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
 
-      statusBox.innerHTML = `✅ Скачан файл <b>${a.download}</b> (готов для синтезатора).`;
+      statusBox.innerHTML = `✅ Скачан чистый файл <b>${a.download}</b> (готов для синтезатора).`;
     }
 
     document.getElementById("playPadBtn").onclick = () => {
-      if (!sourceBuffer) return;
+      if (!getBestBufferForRole("pad")) return;
       const ctx = getLiveCtx();
       renderPadSection(ctx, ctx.currentTime + 0.02);
     };
     document.getElementById("dlPadBtn").onclick = () => exportSectionWav("FON");
 
     document.getElementById("playLeadBtn").onclick = () => {
-      if (!sourceBuffer) return;
+      if (!getBestBufferForRole("lead")) return;
       const ctx = getLiveCtx();
       renderLeadSection(ctx, ctx.currentTime + 0.02);
     };
     document.getElementById("dlLeadBtn").onclick = () => exportSectionWav("VSTAVKA");
 
     document.getElementById("playScratchBtn").onclick = () => {
-      if (!sourceBuffer) return;
+      if (!getBestBufferForRole("scratch")) return;
       const ctx = getLiveCtx();
       renderScratchSection(ctx, ctx.currentTime + 0.02);
     };
