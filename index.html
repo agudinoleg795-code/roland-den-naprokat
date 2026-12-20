@@ -78,7 +78,7 @@
 <body>
   <header>
     <h1>🎛️ День напрокат — Transparent Roland & DJ Studio</h1>
-    <p class="sub">Экспорт в <b>16-bit / 44.1 kHz PCM WAV</b> для Roland • Прозрачная стеклянная консоль + DJ Scratch FX</p>
+    <p class="sub">Экспорт в <b>16-bit / 44.1 kHz PCM WAV</b> для Roland • 33 звука: Рок-скретч, Лёгкие фоны, DJ и пресеты группы</p>
     <div class="controls">
       <label>Базовая нота:
         <select id="noteSelect">
@@ -102,27 +102,26 @@
   </header>
 
   <div class="piano">
-    <div style="font-size: 13px; color: var(--muted);">Активный звук на клавиатуре: <b id="activeName" style="color:#fff;">DJ Baby Scratch (Винил туда-сюда)</b></div>
+    <div style="font-size: 13px; color: var(--muted);">Активный звук на клавиатуре: <b id="activeName" style="color:#fff;">Rock DJ Lethal Scratch (Из трека)</b></div>
     <div class="keys" id="pianoKeys"></div>
   </div>
 
   <div class="grid" id="presetGrid"></div>
   <script>
     const PRESETS = [
+      { id: "DN_RockScratch", group: "dj", cat: "День напрокат • DJ Скретч", name: "Rock DJ Lethal Scratch (Из трека)", desc: "Агрессивный рок-скретч с перегрузом и резким взлётом винила вверх.", type: "dn_scratch", wave: "sawtooth", cutoff: 4600, q: 7.5, detune: 16, drive: 0.75 },
       { id: "PAD_AirMist", group: "studio", cat: "Лёгкий фон • Воздух", name: "Airy Morning Mist Pad", desc: "Невесомый воздушный подклад для вступлений и тихих куплетов.", type: "softpad", wave: "sine", cutoff: 1400, q: 1.0, detune: 10, drive: 0.0 },
       { id: "PAD_WarmSilk", group: "studio", cat: "Лёгкий фон • Тепло", name: "Warm Velvet Silk Pad", desc: "Мягкий бархатный фон без резких верхов, не мешает вокалу.", type: "softpad", wave: "triangle", cutoff: 950, q: 1.2, detune: 14, drive: 0.0 },
       { id: "PAD_DreamCloud", group: "studio", cat: "Лёгкий фон • Атмосфера", name: "Dreamy Cloud Horizon", desc: "Плавный мечтательный подклад для лирических баллад и ям.", type: "softpad", wave: "sine", cutoff: 1800, q: 1.5, detune: 18, drive: 0.0 },
       { id: "PAD_GlassBreath", group: "studio", cat: "Лёгкий фон • Прозрачность", name: "Crystal Breath Pad", desc: "Тонкий прозрачный фон с лёгким верхним переливом.", type: "softpad", wave: "triangle", cutoff: 2200, q: 2.0, detune: 12, drive: 0.0 },
       { id: "PAD_DeepCalm", group: "studio", cat: "Лёгкий фон • Глубина", name: "Deep Calm Ocean Pad", desc: "Спокойный глубокий подклад для заполнения пауз между фразами.", type: "softpad", wave: "sine", cutoff: 680, q: 1.0, detune: 16, drive: 0.0 },
       { id: "PAD_TapeHalo", group: "studio", cat: "Лёгкий фон • Винтаж", name: "Analog Tape Halo Pad", desc: "Тёплый аналоговый фон с мягким плавающим оттенком.", type: "softpad", wave: "triangle", cutoff: 1250, q: 1.8, detune: 22, drive: 0.02 },
-
       { id: "DJ_BabyScratch", group: "dj", cat: "DJ Микшер • Скретч", name: "DJ Baby Scratch (Винил туда-сюда)", desc: "Классическое ритмичное кручение пластинки рукой вперед-назад.", type: "dj_baby", wave: "sawtooth", cutoff: 3400, q: 5, detune: 8, drive: 0.45 },
       { id: "DJ_ChirpCut", group: "dj", cat: "DJ Микшер • Кроссфейдер", name: "DJ Chirp & Flare Fader Cut", desc: "Резкие чирпы и нарезка звука кроссфейдером с виниловым треском.", type: "dj_chirp", wave: "square", cutoff: 4200, q: 6, detune: 12, drive: 0.55 },
       { id: "DJ_Spinback", group: "dj", cat: "DJ Микшер • Реверс", name: "DJ Vinyl Backspin (Обратная раскрутка)", desc: "Резкий разгон пластинки назад с характерным свистом в питче.", type: "dj_backspin", wave: "sawtooth", cutoff: 4800, q: 4, detune: 15, drive: 0.35 },
       { id: "DJ_PowerOff", group: "dj", cat: "DJ Микшер • Тормоз", name: "DJ Turntable Brake (Остановка диска)", desc: "Плавное замедление вертушки до полной остановки перед припевом.", type: "dj_brake", wave: "sawtooth", cutoff: 2600, q: 3, detune: 10, drive: 0.3 },
       { id: "DJ_Transformer", group: "dj", cat: "DJ Микшер • Ритм", name: "DJ Transformer Stutter FX", desc: "Быстрое пулеметное прерывание сигнала тумблером микшера.", type: "dj_trans", wave: "sawtooth", cutoff: 3900, q: 7, detune: 14, drive: 0.6 },
       { id: "DJ_AirHorn", group: "dj", cat: "DJ Микшер • Клуб FX", name: "DJ Siren & Laser Sweep", desc: "Фирменная диджейская сирена с модуляцией питча для разогрева.", type: "dj_siren", wave: "square", cutoff: 3600, q: 6, detune: 18, drive: 0.4 },
-
       { id: "DN_PluckArp", group: "band", cat: "День напрокат • Ловлю момент", name: "Crystal Pluck Arp", desc: "Звонкий хрустальный щипок с дилэем для куплетов.", type: "pluck", wave: "sawtooth", cutoff: 3200, q: 4, detune: 12, drive: 0.1 },
       { id: "DN_StadiumPad", group: "band", cat: "День напрокат • А давай", name: "Stadium SuperSaw Pad", desc: "Широкий стадионный стерео-пэд для мощных припевов.", type: "pad", wave: "sawtooth", cutoff: 2400, q: 1.5, detune: 24, drive: 0.15 },
       { id: "DN_RockPiano", group: "band", cat: "День напрокат • А давай", name: "Emotional Rock Piano + Pad", desc: "Пробивное рок-пиано с теплым подкладом для лирических ям.", type: "keys", wave: "triangle", cutoff: 2800, q: 2, detune: 6, drive: 0.2 },
@@ -132,7 +131,6 @@
       { id: "DN_LoFiBridge", group: "band", cat: "День напрокат • Вот и всё", name: "Lo-Fi Filter Bridge Pad", desc: "Приглушенный мягкий подклад под тихий вокал в бридже.", type: "pad", wave: "triangle", cutoff: 750, q: 2, detune: 14, drive: 0.1 },
       { id: "DN_PunchBass", group: "band", cat: "День напрокат • Универсал", name: "Punchy Rock Synth Bass", desc: "Плотный синт-бас, заменяющий живую бас-гитару на сцене.", type: "bass", wave: "sawtooth", cutoff: 950, q: 4, detune: 5, drive: 0.4 },
       { id: "DN_RockOrgan", group: "band", cat: "День напрокат • Универсал", name: "Overdrive Rock Organ", desc: "Классический рок-орган с легким перегрузом для припевов.", type: "organ", wave: "square", cutoff: 2600, q: 2, detune: 9, drive: 0.5 },
-
       { id: "ST_GtrLead", group: "studio", cat: "Студия • Лид", name: "Screaming Guitar-Synth Lead", desc: "Поющий сольный синт с драйвом вместо соло-гитары.", type: "lead", wave: "sawtooth", cutoff: 4200, q: 6, detune: 18, drive: 0.7 },
       { id: "ST_80sLead", group: "studio", cat: "Студия • Лид", name: "80s Retro Chorus Lead", desc: "Ностальгический мелодичный лид в стиле классического синт-рока.", type: "lead", wave: "square", cutoff: 2900, q: 3, detune: 20, drive: 0.15 },
       { id: "ST_MoogSub", group: "studio", cat: "Студия • Бас", name: "Analog Moog Sub-Bass", desc: "Жирный аналоговый саб-бас для плотного фундамента в зале.", type: "bass", wave: "sawtooth", cutoff: 620, q: 6, detune: 4, drive: 0.3 },
@@ -145,13 +143,10 @@
       { id: "ST_SideArp", group: "studio", cat: "Студия • Арпеджио", name: "Trance-Rock Sidechain Arp", desc: "Качающий синт с эффектом пампинга под прямую бочку.", type: "pulse", wave: "sawtooth", cutoff: 3100, q: 5, detune: 18, drive: 0.25 },
       { id: "ST_SubDrop", group: "studio", cat: "Студия • FX", name: "Stadium Impact & Sub-Drop", desc: "Мощный киношный удар с уходом в низ перед припевом.", type: "drop", wave: "sine", cutoff: 1200, q: 2, detune: 0, drive: 0.5 }
     ];
-
     let selectedPreset = PRESETS[0];
     let liveCtx = null;
     function makeDistortionCurve(amount) {
-      const k = amount * 100;
-      const n = 44100;
-      const curve = new Float32Array(n);
+      const k = amount * 100, n = 44100, curve = new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const x = (i * 2) / n - 1;
         curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
@@ -163,15 +158,11 @@
       const bufSize = Math.floor(ctx.sampleRate * duration);
       const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
       const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.985 ? 0.9 : 0.15);
-      }
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * (Math.random() > 0.985 ? 0.9 : 0.15);
       const noise = ctx.createBufferSource();
       noise.buffer = noiseBuf;
       const bp = ctx.createBiquadFilter();
-      bp.type = "bandpass";
-      bp.frequency.value = 1800;
-      bp.Q.value = 1.2;
+      bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 1.2;
       const ng = ctx.createGain();
       ng.gain.value = level;
       noise.connect(bp); bp.connect(ng); ng.connect(dest);
@@ -182,40 +173,46 @@
       const now = ctx.currentTime;
       const master = ctx.createGain();
       const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(preset.cutoff, now);
-      filter.Q.setValueAtTime(preset.q, now);
-
+      filter.type = "lowpass"; filter.frequency.setValueAtTime(preset.cutoff, now); filter.Q.setValueAtTime(preset.q, now);
       const shaper = ctx.createWaveShaper();
       shaper.curve = makeDistortionCurve(preset.drive);
-
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      const osc3 = ctx.createOscillator();
-
+      const osc1 = ctx.createOscillator(), osc2 = ctx.createOscillator(), osc3 = ctx.createOscillator();
       osc1.type = preset.wave;
       osc2.type = preset.wave === "sine" ? "triangle" : "sawtooth";
       osc3.type = "sine";
-
       osc1.frequency.setValueAtTime(freq, now);
       osc2.frequency.setValueAtTime(freq, now);
       osc2.detune.setValueAtTime(preset.detune, now);
       osc3.frequency.setValueAtTime(preset.type === "bell" ? freq * 3 : freq * 0.5, now);
-
       const g3 = ctx.createGain();
       g3.gain.value = preset.type === "bell" ? 0.35 : 0.45;
-
-      osc1.connect(filter);
-      osc2.connect(filter);
-      osc3.connect(g3);
-      g3.connect(filter);
-      filter.connect(shaper);
-      shaper.connect(master);
-      master.connect(ctx.destination);
-
+      osc1.connect(filter); osc2.connect(filter); osc3.connect(g3); g3.connect(filter);
+      filter.connect(shaper); shaper.connect(master); master.connect(ctx.destination);
       master.gain.setValueAtTime(0.001, now);
 
-      if (preset.type === "dj_baby") {
+      if (preset.type === "dn_scratch") {
+        addVinylNoise(ctx, shaper, duration, 0.38);
+        for (let t = 0; t < duration - 0.1; t += 1.4) {
+          master.gain.setValueAtTime(0.85, now + t);
+          osc1.frequency.setValueAtTime(freq * 0.9, now + t);
+          osc1.frequency.exponentialRampToValueAtTime(freq * 2.8, now + t + 0.14);
+          osc2.frequency.setValueAtTime(freq * 0.9, now + t);
+          osc2.frequency.exponentialRampToValueAtTime(freq * 2.8, now + t + 0.14);
+          master.gain.setValueAtTime(0.01, now + t + 0.16);
+          master.gain.setValueAtTime(0.85, now + t + 0.24);
+          osc1.frequency.setValueAtTime(freq * 1.1, now + t + 0.24);
+          osc1.frequency.exponentialRampToValueAtTime(freq * 2.5, now + t + 0.36);
+          osc2.frequency.setValueAtTime(freq * 1.1, now + t + 0.24);
+          osc2.frequency.exponentialRampToValueAtTime(freq * 2.5, now + t + 0.36);
+          master.gain.setValueAtTime(0.01, now + t + 0.38);
+          master.gain.setValueAtTime(0.9, now + t + 0.48);
+          osc1.frequency.setValueAtTime(freq * 0.75, now + t + 0.48);
+          osc1.frequency.exponentialRampToValueAtTime(freq * 4.8, now + t + 0.95);
+          osc2.frequency.setValueAtTime(freq * 0.75, now + t + 0.48);
+          osc2.frequency.exponentialRampToValueAtTime(freq * 4.8, now + t + 0.95);
+          master.gain.exponentialRampToValueAtTime(0.01, now + t + 1.25);
+        }
+      } else if (preset.type === "dj_baby") {
         addVinylNoise(ctx, shaper, duration, 0.28);
         master.gain.linearRampToValueAtTime(0.65, now + 0.02);
         for (let t = 0; t < duration - 0.1; t += 0.36) {
@@ -276,14 +273,11 @@
         master.gain.linearRampToValueAtTime(0.65, now + 0.02);
         master.gain.exponentialRampToValueAtTime(0.001, now + duration);
       } else if (preset.type === "softpad") {
-        osc2.type = "sine";
-        osc3.type = "triangle";
-        osc3.frequency.setValueAtTime(freq * 2, now);
+        osc2.type = "sine"; osc3.type = "triangle"; osc3.frequency.setValueAtTime(freq * 2, now);
         g3.gain.value = 0.14;
         master.gain.linearRampToValueAtTime(0.32, now + 0.75);
         master.gain.setValueAtTime(0.32, now + duration - 0.85);
         master.gain.exponentialRampToValueAtTime(0.001, now + duration);
-    
       } else if (preset.type === "pad") {
         master.gain.linearRampToValueAtTime(0.45, now + 0.45);
         master.gain.setValueAtTime(0.45, now + duration - 0.6);
@@ -304,7 +298,6 @@
         master.gain.setValueAtTime(0.5, now + duration - 0.3);
         master.gain.exponentialRampToValueAtTime(0.001, now + duration);
       }
-
       osc1.start(now); osc2.start(now); osc3.start(now);
       osc1.stop(now + duration); osc2.stop(now + duration); osc3.stop(now + duration);
     }
@@ -324,48 +317,28 @@
       const noteName = noteEl.options[noteEl.selectedIndex].dataset.name;
       const duration = parseFloat(document.getElementById("durSelect").value);
       const sampleRate = 44100;
-
       const offline = new OfflineAudioContext(2, Math.floor(sampleRate * duration), sampleRate);
       renderSynthGraph(offline, preset, freq, duration);
       const buffer = await offline.startRendering();
-
       const wavBlob = audioBufferToWav16(buffer);
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = preset.id + "_" + noteName + ".wav";
-      a.click();
+      a.href = url; a.download = preset.id + "_" + noteName + ".wav"; a.click();
       URL.revokeObjectURL(url);
     }
 
     function audioBufferToWav16(buffer) {
-      const numChannels = buffer.numberOfChannels;
-      const sampleRate = buffer.sampleRate;
+      const numChannels = buffer.numberOfChannels, sampleRate = buffer.sampleRate;
       const length = buffer.length * numChannels * 2;
-      const arrayBuffer = new ArrayBuffer(44 + length);
-      const view = new DataView(arrayBuffer);
-
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      };
-
-      writeStr(0, "RIFF");
-      view.setUint32(4, 36 + length, true);
-      writeStr(8, "WAVE");
-      writeStr(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, numChannels, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * numChannels * 2, true);
-      view.setUint16(32, numChannels * 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, "data");
-      view.setUint32(40, length, true);
-
+      const arrayBuffer = new ArrayBuffer(44 + length), view = new DataView(arrayBuffer);
+      const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+      writeStr(0, "RIFF"); view.setUint32(4, 36 + length, true); writeStr(8, "WAVE"); writeStr(12, "fmt ");
+      view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true); view.setUint16(34, 16, true);
+      writeStr(36, "data"); view.setUint32(40, length, true);
       const channels = [];
       for (let i = 0; i < numChannels; i++) channels.push(buffer.getChannelData(i));
-
       let offset = 44;
       for (let i = 0; i < buffer.length; i++) {
         for (let ch = 0; ch < numChannels; ch++) {
