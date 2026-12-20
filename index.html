@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>День напрокат — Auto Synth Extractor & Vinyl DJ Studio</title>
+  <title>День напрокат — Auto Synth Extractor WAV</title>
   <style>
     :root {
       --glass: rgba(255, 255, 255, 0.05);
@@ -13,20 +13,19 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text); padding: 16px;
+      margin: 0; min-height: 100vh; color: var(--text); padding: 20px;
       background: radial-gradient(circle at 15% 20%, rgba(255, 71, 87, 0.25), transparent 40%),
                   radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.22), transparent 45%),
                   radial-gradient(circle at 50% 85%, rgba(46, 213, 115, 0.18), transparent 50%), #080a0f;
       background-attachment: fixed;
     }
-    header, .extractor, .piano, .card {
+    .box {
+      max-width: 900px; margin: 0 auto; padding: 24px; border-radius: 18px;
       background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
     }
-    header, .extractor, .piano { max-width: 1120px; margin: 0 auto 18px; padding: 18px; border-radius: 18px; }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    h2 { margin: 0 0 8px; font-size: 17px; color: #70e1ff; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     select, button, input[type="file"] {
       padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
@@ -35,134 +34,55 @@
     select option { background: #141824; color: #fff; }
     button:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-1px); }
     button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-dj { background: rgba(0, 210, 255, 0.22); border-color: rgba(0, 210, 255, 0.5); color: #70e1ff; font-weight: 700; }
     .btn-play { background: rgba(46, 213, 115, 0.25); border-color: rgba(46, 213, 115, 0.5); color: #7bed9f; font-weight: 700; }
     .btn-wav { background: rgba(255, 71, 87, 0.28); border-color: rgba(255, 71, 87, 0.55); color: #ff8fa3; font-weight: 700; }
-    .btn-dj { background: rgba(0, 210, 255, 0.22); border-color: rgba(0, 210, 255, 0.5); color: #70e1ff; font-weight: 700; }
     .status-box {
-      margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      margin-top: 16px; padding: 12px 16px; border-radius: 12px;
       background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.08);
       font-size: 13px; color: #d1d8e0; line-height: 1.5;
     }
-    .notes-preview { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-height: 92px; overflow-y: auto; }
+    .notes-preview { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; max-height: 140px; overflow-y: auto; }
     .note-chip {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; padding: 4px 9px; border-radius: 6px;
       background: rgba(0, 210, 255, 0.16); border: 1px solid rgba(0, 210, 255, 0.35); color: #a3ecff;
     }
-    .grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; }
-    .card { border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .card.selected { border-color: #00d2ff; box-shadow: 0 0 22px rgba(0, 210, 255, 0.28); }
-    .tag { display: inline-block; font-size: 11px; padding: 4px 9px; border-radius: 8px; background: rgba(46, 213, 115, 0.16); color: #7bed9f; margin-bottom: 8px; width: fit-content; }
-    .tag.band { background: rgba(255, 71, 87, 0.2); color: #ff758f; }
-    .tag.dj { background: rgba(0, 210, 255, 0.2); color: #70e1ff; }
-    .title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
-    .desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
-    .actions { display: flex; gap: 8px; }
-    .actions button { flex: 1; }
-    .keys { display: flex; gap: 5px; overflow-x: auto; padding-top: 10px; }
-    .key { flex: 1; min-width: 38px; height: 64px; background: rgba(255, 255, 255, 0.85); color: #111; border-radius: 8px; font-weight: 700; font-size: 12px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; border: none; }
-    .key.sharp { background: rgba(15, 20, 30, 0.85); color: #fff; border: 1px solid var(--border); height: 48px; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>🎛️ День напрокат — Auto Synth Extractor & Vinyl DJ Studio</h1>
-    <p class="sub">Автоматический разбор аудиофайла на ноты и ритм + рендер в студийный <b>16-bit / 44.1 kHz WAV</b></p>
-    <div class="controls">
-      <label>Базовая нота (для клавиатуры):
-        <select id="noteSelect">
-          <option value="130.81" data-name="C3" selected>C3 (До 1-й октавы)</option>
-          <option value="65.41" data-name="C2">C2 (Бас)</option>
-          <option value="261.63" data-name="C4">C4 (Средняя)</option>
-          <option value="523.25" data-name="C5">C5 (Верхняя)</option>
-          <option value="110.00" data-name="A2">A2 (Ля большой)</option>
-          <option value="220.00" data-name="A3">A3 (Ля малой)</option>
-          <option value="164.81" data-name="E3">E3 (Ми — гитарный строй)</option>
-        </select>
-      </label>
-      <label>Длительность одиночного WAV:
-        <select id="durSelect">
-          <option value="2.0">2.0 сек (Скретч / Pluck)</option>
-          <option value="4.0" selected>4.0 сек (Стандарт)</option>
-          <option value="6.0">6.0 сек (Длинный Pad)</option>
-        </select>
-      </label>
-    </div>
-  </header>
-
-  <section class="extractor">
-    <h2>🧠 Авто-генератор партии синтезатора из твоего трека</h2>
-    <p class="sub">Загрузи MP3 / WAV / OGG — сайт сам вычислит мелодию, басовую линию и ритм, сыграет её выбранным пресетом и сохранит в WAV.</p>
+  <div class="box">
+    <h1>🎛️ День напрокат — Вычисление партии синтезатора из трека</h1>
+    <p class="sub">Загрузи свой аудиофайл — программа сама вычислит ноты, ритм и тембр из трека и сохранит готовую партию в <b>16-bit / 44.1 kHz WAV</b>.</p>
     <div class="controls">
       <input type="file" id="audioFileInput" accept="audio/*" />
-      <label>Шаг анализа:
+      <label>Детализация ритма:
         <select id="stepSelect">
-          <option value="0.25">0.25 сек (Быстрый ритм / Арпеджио)</option>
-          <option value="0.5" selected>0.5 сек (Стандартная партия)</option>
-          <option value="1.0">1.0 сек (Длинные аккорды / Pad)</option>
+          <option value="0.25">0.25 сек (Быстрая партия)</option>
+          <option value="0.5" selected>0.5 сек (Стандарт)</option>
+          <option value="1.0">1.0 сек (Плавные длинные ноты)</option>
         </select>
       </label>
-      <label>Режим партитуры:
+      <label>Октава партии:
         <select id="octShiftSelect">
-          <option value="1" selected>Оригинальная высота</option>
-          <option value="0.5">На октаву ниже (Бас-партия)</option>
-          <option value="2">На октаву выше (Лид / Колокольчики)</option>
+          <option value="1" selected>Как в треке</option>
+          <option value="0.5">Ниже на октаву (Бас)</option>
+          <option value="2">Выше на октаву (Лид)</option>
         </select>
       </label>
       <button class="btn-dj" id="analyzeBtn">🔍 Вычислить партию</button>
-      <button class="btn-play" id="playTrackPartBtn" disabled>▶ Слушать партию</button>
-      <button class="btn-wav" id="exportTrackWavBtn" disabled>💾 Скачать партию в WAV</button>
+      <button class="btn-play" id="playBtn" disabled>▶ Слушать</button>
+      <button class="btn-wav" id="exportBtn" disabled>💾 Скачать вычисленный WAV</button>
     </div>
     <div class="status-box" id="statusBox">
-      Файл не загружен. Выбери аудиофайл выше, нажми <b>«Вычислить партию»</b>, а затем выбери любой пресет ниже и скачай готовый WAV.
+      Выбери аудиофайл (`MP3`, `WAV`, `OGG`) и нажми <b>«Вычислить партию»</b>.
     </div>
     <div class="notes-preview" id="notesPreview"></div>
-  </section>
-
-  <div class="piano">
-    <div style="font-size: 13px; color: var(--muted);">Активный звук (для клавиатуры и авто-партии): <b id="activeName" style="color:#fff;">Rock DJ Lethal Scratch (Из трека)</b></div>
-    <div class="keys" id="pianoKeys"></div>
   </div>
-
-  <div class="grid" id="presetGrid"></div>
   <script>
-    const PRESETS = [
-      { id: "DN_RockScratch", group: "dj", cat: "День напрокат • DJ Скретч", name: "Rock DJ Lethal Scratch (Из трека)", desc: "Живой виниловый скретч вокально-гитарного сэмпла с перегрузом и разгоном.", type: "dn_scratch", cutoff: 4200, drive: 0.65, rev: 0.15 },
-      { id: "PAD_AirMist", group: "studio", cat: "Лёгкий фон • Воздух", name: "Airy Morning Mist Pad", desc: "Невесомый воздушный подклад со стерео-реверберацией для тихих куплетов.", type: "softpad", cutoff: 1500, drive: 0.0, rev: 0.55 },
-      { id: "PAD_WarmSilk", group: "studio", cat: "Лёгкий фон • Тепло", name: "Warm Velvet Silk Pad", desc: "Мягкий бархатный фон без резких верхов, не мешает вокалу.", type: "softpad", cutoff: 950, drive: 0.0, rev: 0.5 },
-      { id: "PAD_DreamCloud", group: "studio", cat: "Лёгкий фон • Атмосфера", name: "Dreamy Cloud Horizon", desc: "Плавный мечтательный подклад с хорусом для лирических баллад.", type: "softpad", cutoff: 1900, drive: 0.0, rev: 0.6 },
-      { id: "PAD_GlassBreath", group: "studio", cat: "Лёгкий фон • Прозрачность", name: "Crystal Breath Pad", desc: "Тонкий прозрачный фон с нежным верхним обертоном.", type: "softpad", cutoff: 2300, drive: 0.0, rev: 0.6 },
-      { id: "PAD_DeepCalm", group: "studio", cat: "Лёгкий фон • Глубина", name: "Deep Calm Ocean Pad", desc: "Спокойный глубокий подклад для заполнения пауз между фразами.", type: "softpad", cutoff: 720, drive: 0.0, rev: 0.55 },
-      { id: "PAD_TapeHalo", group: "studio", cat: "Лёгкий фон • Винтаж", name: "Analog Tape Halo Pad", desc: "Тёплый аналоговый фон с мягким плавающим хорусом.", type: "softpad", cutoff: 1300, drive: 0.03, rev: 0.5 },
-      { id: "DJ_BabyScratch", group: "dj", cat: "DJ Микшер • Скретч", name: "DJ Baby Scratch (Живой винил)", desc: "Настоящее кручение пластинки с вокальным тембром вперед-назад.", type: "dj_baby", cutoff: 3400, drive: 0.35, rev: 0.1 },
-      { id: "DJ_ChirpCut", group: "dj", cat: "DJ Микшер • Кроссфейдер", name: "DJ Chirp & Flare Fader Cut", desc: "Резкие чирпы и нарезка виниловой дорожки кроссфейдером.", type: "dj_chirp", cutoff: 4000, drive: 0.45, rev: 0.1 },
-      { id: "DJ_Spinback", group: "dj", cat: "DJ Микшер • Реверс", name: "DJ Vinyl Backspin (Обратная раскрутка)", desc: "Резкий разгон пластинки назад с виниловым свистом.", type: "dj_backspin", cutoff: 4800, drive: 0.3, rev: 0.25 },
-      { id: "DJ_PowerOff", group: "dj", cat: "DJ Микшер • Тормоз", name: "DJ Turntable Brake (Остановка диска)", desc: "Плавное замедление тяжелого диска вертушки до остановки.", type: "dj_brake", cutoff: 2800, drive: 0.25, rev: 0.15 },
-      { id: "DJ_Transformer", group: "dj", cat: "DJ Микшер • Ритм", name: "DJ Transformer Stutter FX", desc: "Быстрое пулеметное прерывание винила тумблером микшера.", type: "dj_trans", cutoff: 3800, drive: 0.5, rev: 0.1 },
-      { id: "DJ_AirHorn", group: "dj", cat: "DJ Микшер • Клуб FX", name: "DJ Dub Siren & Laser", desc: "Фирменная даб-сирена диджея с эхом для разогрева зала.", type: "dj_siren", cutoff: 3200, drive: 0.3, rev: 0.45 },
-      { id: "DN_PluckArp", group: "band", cat: "День напрокат • Ловлю момент", name: "Crystal Pluck Arp", desc: "Звонкий хрустальный щипок с объёмом для куплетов.", type: "pluck", cutoff: 3400, drive: 0.08, rev: 0.4 },
-      { id: "DN_StadiumPad", group: "band", cat: "День напрокат • А давай", name: "Stadium SuperSaw Pad", desc: "Жирный 7-голосный стадионный стерео-пэд для мощных припевов.", type: "pad", cutoff: 2800, drive: 0.12, rev: 0.45 },
-      { id: "DN_RockPiano", group: "band", cat: "День напрокат • А давай", name: "Emotional Rock Piano + Pad", desc: "Гармоническое рок-пиано с тёплым подкладом для лирических ям.", type: "keys", cutoff: 3000, drive: 0.15, rev: 0.4 },
-      { id: "DN_NervyLead", group: "band", cat: "День напрокат • Нервы кричат", name: "Aggressive Distortion Lead", desc: "Пробивной перегруженный синт-лид для альт-рок хуков.", type: "lead", cutoff: 3800, drive: 0.6, rev: 0.25 },
-      { id: "DN_PulseBass", group: "band", cat: "День напрокат • Целый год", name: "Modern Pulse / Gate Synth", desc: "Пульсирующий качающий синт-бас для драйвовых куплетов.", type: "pulse", cutoff: 1600, drive: 0.3, rev: 0.2 },
-      { id: "DN_GlassIntro", group: "band", cat: "День напрокат • Ломая стены", name: "Cold Glass Intro Bell", desc: "Стеклянный FM-колокольчик в глубокой реверберации для вступлений.", type: "bell", cutoff: 4500, drive: 0.02, rev: 0.6 },
-      { id: "DN_LoFiBridge", group: "band", cat: "День напрокат • Вот и всё", name: "Lo-Fi Filter Bridge Pad", desc: "Приглушенный тёплый подклад под тихий вокал в бридже.", type: "softpad", cutoff: 750, drive: 0.05, rev: 0.45 },
-      { id: "DN_PunchBass", group: "band", cat: "День напрокат • Универсал", name: "Punchy Rock Synth Bass", desc: "Плотный упругий бас, заменяющий бас-гитару на сцене.", type: "bass", cutoff: 950, drive: 0.35, rev: 0.08 },
-      { id: "DN_RockOrgan", group: "band", cat: "День напрокат • Универсал", name: "Overdrive Rock Organ", desc: "Классический орган Хаммонд с перегрузом для припевов.", type: "organ", cutoff: 2800, drive: 0.45, rev: 0.3 },
-      { id: "ST_GtrLead", group: "studio", cat: "Студия • Лид", name: "Screaming Guitar-Synth Lead", desc: "Поющий сольный синт с драйвом вместо соло-гитары.", type: "lead", cutoff: 4200, drive: 0.65, rev: 0.35 },
-      { id: "ST_80sLead", group: "studio", cat: "Студия • Лид", name: "80s Retro Chorus Lead", desc: "Ностальгический мелодичный лид с широким хорусом.", type: "lead", cutoff: 3000, drive: 0.1, rev: 0.4 },
-      { id: "ST_MoogSub", group: "studio", cat: "Студия • Бас", name: "Analog Moog Sub-Bass", desc: "Жирный аналоговый саб-бас для плотного фундамента в зале.", type: "bass", cutoff: 600, drive: 0.25, rev: 0.05 },
-      { id: "ST_FuzzBass", group: "studio", cat: "Студия • Бас", name: "Dirty Fuzz Rock Bass", desc: "Рычащий перегруженный бас для тяжелых риффов.", type: "bass", cutoff: 1700, drive: 0.75, rev: 0.1 },
-      { id: "ST_DarkDrone", group: "studio", cat: "Студия • Атмосфера", name: "Cyberpunk Dark Drone", desc: "Мрачный гудящий подклад для интро и пауз.", type: "pad", cutoff: 850, drive: 0.4, rev: 0.55 },
-      { id: "ST_EpicStrings", group: "studio", cat: "Студия • Оркестр", name: "Orchestral Epic Strings", desc: "Широкие ансамблевые струнные для кульминаций.", type: "pad", cutoff: 2400, drive: 0.05, rev: 0.55 },
-      { id: "ST_ChoirPad", group: "studio", cat: "Студия • Атмосфера", name: "Heavenly Choir Pad", desc: "Мягкий хоровой подклад с формантами для широты.", type: "softpad", cutoff: 1600, drive: 0.0, rev: 0.65 },
-      { id: "ST_DX7Bell", group: "studio", cat: "Студия • Клавиши", name: "Vintage DX7 FM-Bell", desc: "Хрустальные FM-колокольчики 80-х для переборов.", type: "bell", cutoff: 5000, drive: 0.0, rev: 0.55 },
-      { id: "ST_Wurlitzer", group: "studio", cat: "Студия • Клавиши", name: "Warm Wurlitzer EP", desc: "Винтажное электропиано для уютных куплетов.", type: "keys", cutoff: 2000, drive: 0.15, rev: 0.35 },
-      { id: "ST_SideArp", group: "studio", cat: "Студия • Арпеджио", name: "Trance-Rock Sidechain Arp", desc: "Качающий синт с эффектом пампинга под прямую бочку.", type: "pulse", cutoff: 3200, drive: 0.2, rev: 0.35 },
-      { id: "ST_SubDrop", group: "studio", cat: "Студия • FX", name: "Stadium Impact & Sub-Drop", desc: "Мощный удар с уходом в низ перед припевом.", type: "drop", cutoff: 1200, drive: 0.45, rev: 0.45 }
-    ];
-    let selectedPreset = PRESETS[0];
     let liveCtx = null;
     let extractedEvents = [];
+    let detectedCutoff = 2400;
+    let detectedDrive = 0.15;
     let totalTrackDuration = 0;
     let loadedFileName = "track";
 
@@ -181,12 +101,20 @@
       return 440 * Math.pow(2, (midi - 69) / 12);
     }
 
-    function detectPitchAutocorrelation(samples, sampleRate) {
+    function detectPitchAndBrightness(samples, sampleRate) {
       const size = samples.length;
       let rms = 0;
-      for (let i = 0; i < size; i++) rms += samples[i] * samples[i];
+      let zeroCrossings = 0;
+
+      for (let i = 0; i < size; i++) {
+        rms += samples[i] * samples[i];
+        if (i > 0 && ((samples[i - 1] >= 0 && samples[i] < 0) || (samples[i - 1] < 0 && samples[i] >= 0))) {
+          zeroCrossings++;
+        }
+      }
       rms = Math.sqrt(rms / size);
-      if (rms < 0.012) return { freq: 0, rms };
+      const brightness = zeroCrossings / size;
+      if (rms < 0.012) return { freq: 0, rms, brightness };
 
       const minLag = Math.floor(sampleRate / 900);
       const maxLag = Math.floor(sampleRate / 65);
@@ -211,9 +139,9 @@
       }
 
       if (bestLag > 0 && bestCorr > 0.35) {
-        return { freq: snapFreqToMidi(sampleRate / bestLag), rms };
+        return { freq: snapFreqToMidi(sampleRate / bestLag), rms, brightness };
       }
-      return { freq: 0, rms };
+      return { freq: 0, rms, brightness };
     }
 
     async function analyzeUploadedAudio() {
@@ -223,12 +151,12 @@
       const file = fileInput.files[0];
 
       if (!file) {
-        statusBox.innerHTML = "⚠️ Сначала выбери аудиофайл (MP3, WAV, OGG).";
+        statusBox.innerHTML = "⚠️ Сначала выбери аудиофайл.";
         return;
       }
 
       loadedFileName = file.name.replace(/\.[^/.]+$/, "");
-      statusBox.innerHTML = `⏳ Декодирую и анализирую файл <b>${file.name}</b>...`;
+      statusBox.innerHTML = `⏳ Анализирую трек <b>${file.name}</b>...`;
       notesPreview.innerHTML = "";
 
       try {
@@ -244,13 +172,19 @@
 
         const rawSegments = [];
         let maxRms = 0;
+        let avgBrightness = 0;
 
         for (let offset = 0; offset + windowSize < ch0.length; offset += stepSamples) {
           const slice = ch0.subarray(offset, offset + windowSize);
-          const { freq, rms } = detectPitchAutocorrelation(slice, sr);
+          const { freq, rms, brightness } = detectPitchAndBrightness(slice, sr);
           if (rms > maxRms) maxRms = rms;
+          avgBrightness += brightness;
           rawSegments.push({ time: offset / sr, duration: stepSec, freq, rms });
         }
+
+        avgBrightness = rawSegments.length ? avgBrightness / rawSegments.length : 0.08;
+        detectedCutoff = Math.min(4500, Math.max(900, Math.round(avgBrightness * 28000)));
+        detectedDrive = Math.min(0.45, Math.max(0.05, avgBrightness * 2.2));
 
         extractedEvents = [];
         let lastFreq = 130.81;
@@ -279,25 +213,25 @@
         totalTrackDuration = Math.min(audioBuffer.duration, 180);
         await decodeCtx.close();
 
-        if (extractedEvents.length === 0) {
-          statusBox.innerHTML = "⚠️ В файле слишком тихий сигнал — не удалось выделить ноты.";
+        if (!extractedEvents.length) {
+          statusBox.innerHTML = "⚠️ Сигнал слишком тихий — не удалось вычислить ноты.";
           return;
         }
 
-        statusBox.innerHTML = `✅ Готово! Вычислено нотных событий: <b>${extractedEvents.length}</b> (длительность: <b>${totalTrackDuration.toFixed(1)} сек</b>).<br>Выбери любой пресет ниже и нажми <b>«Слушать партию»</b> или <b>«Скачать партию в WAV»</b>.`;
+        statusBox.innerHTML = `✅ Вычислено нот: <b>${extractedEvents.length}</b> • Длительность: <b>${totalTrackDuration.toFixed(1)} сек</b> • Авто-фильтр тембра: <b>${detectedCutoff} Гц</b>.<br>Теперь можно прослушать или скачать готовый WAV.`;
 
-        notesPreview.innerHTML = extractedEvents.slice(0, 48).map(ev =>
+        notesPreview.innerHTML = extractedEvents.slice(0, 60).map(ev =>
           `<span class="note-chip">${ev.time.toFixed(1)}s: ${freqToNoteName(ev.freq)}</span>`
-        ).join("") + (extractedEvents.length > 48 ? `<span class="note-chip">...ещё ${extractedEvents.length - 48}</span>` : "");
+        ).join("") + (extractedEvents.length > 60 ? `<span class="note-chip">...ещё ${extractedEvents.length - 60}</span>` : "");
 
-        document.getElementById("playTrackPartBtn").disabled = false;
-        document.getElementById("exportTrackWavBtn").disabled = false;
+        document.getElementById("playBtn").disabled = false;
+        document.getElementById("exportBtn").disabled = false;
       } catch (err) {
-        statusBox.innerHTML = `❌ Ошибка декодирования аудио: ${err.message}`;
+        statusBox.innerHTML = `❌ Ошибка чтения файла: ${err.message}`;
       }
     }
     function makeDistortionCurve(amount) {
-      const k = amount * 80, n = 44100, curve = new Float32Array(n);
+      const k = amount * 60, n = 44100, curve = new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const x = (i * 2) / n - 1;
         curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
@@ -305,13 +239,13 @@
       return curve;
     }
 
-    function createStereoReverb(ctx, seconds = 2.0) {
+    function createStereoReverb(ctx, seconds = 1.8) {
       const len = Math.floor(ctx.sampleRate * seconds);
       const imp = ctx.createBuffer(2, len, ctx.sampleRate);
       for (let ch = 0; ch < 2; ch++) {
         const data = imp.getChannelData(ch);
         for (let i = 0; i < len; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4);
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
         }
       }
       const conv = ctx.createConvolver();
@@ -319,215 +253,68 @@
       return conv;
     }
 
-    function createVinylSampleBuffer(ctx, baseFreq) {
-      const sr = ctx.sampleRate;
-      const len = Math.floor(sr * 1.2);
-      const buf = ctx.createBuffer(1, len, sr);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        const t = i / sr;
-        const f = baseFreq * 1.5;
-        const saw = 2 * ((t * f) % 1) - 1;
-        const sub = Math.sin(2 * Math.PI * (f * 0.5) * t);
-        const formant1 = Math.sin(2 * Math.PI * 730 * t) * Math.exp(-((t * f % 1) * 4));
-        const formant2 = Math.sin(2 * Math.PI * 1090 * t) * Math.exp(-((t * f % 1) * 5));
-        const crackle = (Math.random() > 0.992 ? (Math.random() * 2 - 1) * 0.45 : (Math.random() * 2 - 1) * 0.03);
-        data[i] = Math.tanh((saw * 0.45 + sub * 0.35 + formant1 * 0.4 + formant2 * 0.25 + crackle) * 1.6);
-      }
-      return buf;
-    }
-
-    function playVinylScratch(ctx, dest, preset, freq, duration, startTime) {
-      const now = startTime;
-      const buf = createVinylSampleBuffer(ctx, freq);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-
-      const bp = ctx.createBiquadFilter();
-      bp.type = "peaking"; bp.frequency.value = 1100; bp.Q.value = 2.0; bp.gain.value = 7;
-
-      const fader = ctx.createGain();
-      fader.gain.setValueAtTime(0.001, now);
-      src.connect(bp); bp.connect(fader); fader.connect(dest);
-
-      if (preset.type === "dn_scratch") {
-        for (let t = 0; t < duration - 0.08; t += 1.45) {
-          fader.gain.setValueAtTime(0.95, now + t);
-          src.playbackRate.setValueAtTime(0.4, now + t);
-          src.playbackRate.linearRampToValueAtTime(1.85, now + t + Math.min(0.11, duration * 0.3));
-          src.playbackRate.linearRampToValueAtTime(0.3, now + t + Math.min(0.2, duration * 0.6));
-          fader.gain.setValueAtTime(0.001, now + t + Math.min(0.21, duration * 0.65));
-
-          if (duration > 0.4) {
-            fader.gain.setValueAtTime(0.95, now + t + 0.28);
-            src.playbackRate.setValueAtTime(0.5, now + t + 0.28);
-            src.playbackRate.linearRampToValueAtTime(1.75, now + t + 0.38);
-            fader.gain.setValueAtTime(0.001, now + t + 0.4);
-          }
-          if (duration > 0.65) {
-            fader.gain.setValueAtTime(1.0, now + t + 0.5);
-            src.playbackRate.setValueAtTime(0.35, now + t + 0.5);
-            src.playbackRate.exponentialRampToValueAtTime(2.6, now + t + Math.min(0.95, duration - 0.1));
-            fader.gain.exponentialRampToValueAtTime(0.001, now + t + Math.min(1.32, duration));
-          }
-        }
-      } else if (preset.type === "dj_baby") {
-        fader.gain.linearRampToValueAtTime(0.9, now + 0.02);
-        for (let t = 0; t < duration - 0.08; t += 0.38) {
-          src.playbackRate.setValueAtTime(0.35, now + t);
-          src.playbackRate.linearRampToValueAtTime(1.65, now + t + Math.min(0.17, duration * 0.45));
-          src.playbackRate.linearRampToValueAtTime(0.3, now + t + Math.min(0.36, duration * 0.9));
-        }
-        fader.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      } else if (preset.type === "dj_chirp") {
-        for (let t = 0; t < duration - 0.08; t += 0.24) {
-          fader.gain.setValueAtTime(0.95, now + t);
-          src.playbackRate.setValueAtTime(0.6, now + t);
-          src.playbackRate.linearRampToValueAtTime(2.1, now + t + 0.09);
-          fader.gain.setValueAtTime(0.001, now + t + 0.1);
-        }
-      } else if (preset.type === "dj_backspin") {
-        fader.gain.linearRampToValueAtTime(0.95, now + 0.02);
-        src.playbackRate.setValueAtTime(0.4, now);
-        src.playbackRate.exponentialRampToValueAtTime(3.8, now + duration * 0.75);
-        fader.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      } else if (preset.type === "dj_brake") {
-        fader.gain.linearRampToValueAtTime(0.9, now + 0.02);
-        src.playbackRate.setValueAtTime(1.15, now);
-        src.playbackRate.exponentialRampToValueAtTime(0.05, now + duration * 0.92);
-        fader.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      } else {
-        src.playbackRate.setValueAtTime(1.0, now);
-        src.playbackRate.linearRampToValueAtTime(1.45, now + duration);
-        for (let t = 0; t < duration - 0.05; t += 0.11) {
-          fader.gain.setValueAtTime(0.95, now + t);
-          fader.gain.setValueAtTime(0.001, now + t + 0.055);
-        }
-      }
-      src.start(now);
-      src.stop(now + duration);
-    }
-
-    function renderSynthNote(ctx, preset, freq, duration, startTime = ctx.currentTime, velocity = 0.85, sharedBus = null) {
-      const now = startTime;
-      const dest = sharedBus || ctx.destination;
-
-      const noteGain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(preset.cutoff, now);
-
-      const shaper = ctx.createWaveShaper();
-      shaper.curve = makeDistortionCurve(preset.drive);
-
-      filter.connect(shaper);
-      shaper.connect(noteGain);
-      noteGain.connect(dest);
-
-      if (preset.type.startsWith("dj_") || preset.type === "dn_scratch") {
-        noteGain.gain.setValueAtTime(velocity, now);
-        if (preset.type === "dj_siren") {
-          const osc = ctx.createOscillator();
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq * 2.2, now);
-          osc.frequency.linearRampToValueAtTime(freq * 4.0, now + duration * 0.5);
-          osc.frequency.linearRampToValueAtTime(freq * 2.2, now + duration);
-          osc.connect(filter);
-          osc.start(now);
-          osc.stop(now + duration);
-        } else {
-          playVinylScratch(ctx, filter, preset, freq, duration, now);
-        }
-        return;
-      }
-
-      const attack = preset.type === "softpad" || preset.type === "pad" ? Math.min(0.25, duration * 0.35) : 0.015;
-      const release = Math.min(0.2, duration * 0.3);
-
-      noteGain.gain.setValueAtTime(0.0001, now);
-      noteGain.gain.linearRampToValueAtTime(velocity * 0.65, now + attack);
-      if (preset.type === "pluck" || preset.type === "bell" || preset.type === "keys") {
-        noteGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      } else {
-        noteGain.gain.setValueAtTime(velocity * 0.6, now + Math.max(attack, duration - release));
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      }
-
-      const detunes = preset.type === "softpad" ? [-12, 0, 12] : [-18, -7, 7, 18];
-      detunes.forEach((d, idx) => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-
-        if (preset.type === "softpad") {
-          osc.type = idx % 2 === 0 ? "sine" : "triangle";
-          osc.frequency.setValueAtTime(idx === 2 ? freq * 2 : freq, now);
-          g.gain.value = idx === 2 ? 0.08 : 0.25;
-        } else if (preset.type === "keys" || preset.type === "bell") {
-          osc.type = idx === 0 ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(freq * (idx + 1), now);
-          g.gain.value = 0.35 / (idx + 1);
-        } else if (preset.type === "organ") {
-          const ratios = [0.5, 1, 1.5, 2];
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq * ratios[idx % ratios.length], now);
-          g.gain.value = 0.22;
-        } else if (preset.type === "bass") {
-          osc.type = idx === 0 ? "sawtooth" : "triangle";
-          osc.frequency.setValueAtTime(idx === 0 ? freq * 0.5 : freq, now);
-          g.gain.value = 0.3;
-        } else if (preset.type === "drop") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq * 1.5, now);
-          osc.frequency.exponentialRampToValueAtTime(38, now + duration);
-          g.gain.value = 0.35;
-        } else {
-          osc.type = idx % 2 === 0 ? "sawtooth" : "square";
-          osc.frequency.setValueAtTime(freq, now);
-          osc.detune.value = d;
-          g.gain.value = 0.18;
-        }
-
-        osc.connect(g);
-        g.connect(filter);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      });
-    }
-    function createMasterEffectBus(ctx, preset) {
-      const input = ctx.createGain();
-      const reverb = createStereoReverb(ctx, 2.0);
+    function renderComputedSynth(ctx, events, shift, startOffset = 0) {
+      const master = ctx.createGain();
+      const reverb = createStereoReverb(ctx, 1.8);
       const wet = ctx.createGain();
       const dry = ctx.createGain();
-      wet.gain.value = preset.rev || 0.25;
-      dry.gain.value = 1 - (preset.rev || 0.25) * 0.35;
+      wet.gain.value = 0.28;
+      dry.gain.value = 0.85;
 
-      input.connect(dry);
-      input.connect(reverb);
+      master.connect(dry);
+      master.connect(reverb);
       reverb.connect(wet);
       dry.connect(ctx.destination);
       wet.connect(ctx.destination);
-      return input;
+
+      const shaper = ctx.createWaveShaper();
+      shaper.curve = makeDistortionCurve(detectedDrive);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = detectedCutoff;
+
+      filter.connect(shaper);
+      shaper.connect(master);
+
+      events.forEach(ev => {
+        const now = startOffset + ev.time;
+        const dur = ev.duration;
+        const freq = ev.freq * shift;
+        const noteGain = ctx.createGain();
+
+        const attack = Math.min(0.04, dur * 0.2);
+        const release = Math.min(0.15, dur * 0.3);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(ev.velocity * 0.55, now + attack);
+        noteGain.gain.setValueAtTime(ev.velocity * 0.5, now + Math.max(attack, dur - release));
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        noteGain.connect(filter);
+
+        [-10, 0, 10].forEach((detune, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx === 1 ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, now);
+          osc.detune.value = detune;
+          g.gain.value = idx === 1 ? 0.28 : 0.22;
+
+          osc.connect(g);
+          g.connect(noteGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        });
+      });
     }
 
-    function playSingleNote(preset, freq) {
-      if (liveCtx) liveCtx.close();
-      liveCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const dur = parseFloat(document.getElementById("durSelect").value);
-      const bus = createMasterEffectBus(liveCtx, preset);
-      renderSynthNote(liveCtx, preset, freq, dur, liveCtx.currentTime, 0.85, bus);
-    }
-
-    function playExtractedPart() {
+    function playComputedPart() {
       if (!extractedEvents.length) return;
       if (liveCtx) liveCtx.close();
       liveCtx = new (window.AudioContext || window.webkitAudioContext)();
       const shift = parseFloat(document.getElementById("octShiftSelect").value);
-      const bus = createMasterEffectBus(liveCtx, selectedPreset);
-
-      extractedEvents.forEach(ev => {
-        renderSynthNote(liveCtx, selectedPreset, ev.freq * shift, ev.duration, liveCtx.currentTime + ev.time, ev.velocity, bus);
-      });
+      renderComputedSynth(liveCtx, extractedEvents, shift, liveCtx.currentTime);
     }
 
     function audioBufferToWavBlob(buffer) {
@@ -566,33 +353,9 @@
       return new Blob([ab], { type: "audio/wav" });
     }
 
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-
-    async function exportSingleWav(preset) {
-      const sr = 44100;
-      const dur = parseFloat(document.getElementById("durSelect").value);
-      const freq = parseFloat(document.getElementById("noteSelect").value);
-      const noteName = document.getElementById("noteSelect").selectedOptions[0].dataset.name;
-
-      const offCtx = new OfflineAudioContext(2, Math.ceil(sr * (dur + 0.5)), sr);
-      const bus = createMasterEffectBus(offCtx, preset);
-      renderSynthNote(offCtx, preset, freq, dur, 0, 0.9, bus);
-
-      const rendered = await offCtx.startRendering();
-      const blob = audioBufferToWavBlob(rendered);
-      triggerDownload(blob, `${preset.id}_${noteName}.wav`);
-    }
-
-    async function exportExtractedTrackWav() {
+    async function exportComputedWav() {
       if (!extractedEvents.length) return;
-      const btn = document.getElementById("exportTrackWavBtn");
+      const btn = document.getElementById("exportBtn");
       const oldText = btn.textContent;
       btn.disabled = true;
       btn.textContent = "⏳ Рендер WAV...";
@@ -602,81 +365,26 @@
         const shift = parseFloat(document.getElementById("octShiftSelect").value);
         const renderLen = Math.ceil(sr * (totalTrackDuration + 1.5));
         const offCtx = new OfflineAudioContext(2, renderLen, sr);
-        const bus = createMasterEffectBus(offCtx, selectedPreset);
 
-        extractedEvents.forEach(ev => {
-          renderSynthNote(offCtx, selectedPreset, ev.freq * shift, ev.duration, ev.time, ev.velocity, bus);
-        });
+        renderComputedSynth(offCtx, extractedEvents, shift, 0);
 
         const rendered = await offCtx.startRendering();
         const blob = audioBufferToWavBlob(rendered);
-        triggerDownload(blob, `${loadedFileName}_${selectedPreset.id}_SynthPart.wav`);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${loadedFileName}_ComputedSynth.wav`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
       } finally {
         btn.disabled = false;
         btn.textContent = oldText;
       }
     }
 
-    const KEYS = [
-      { n: "C", s: 0 }, { n: "C#", s: 1, sharp: true }, { n: "D", s: 2 }, { n: "D#", s: 3, sharp: true },
-      { n: "E", s: 4 }, { n: "F", s: 5 }, { n: "F#", s: 6, sharp: true }, { n: "G", s: 7 },
-      { n: "G#", s: 8, sharp: true }, { n: "A", s: 9 }, { n: "A#", s: 10, sharp: true }, { n: "B", s: 11 },
-      { n: "C+1", s: 12 }
-    ];
-    const pianoEl = document.getElementById("pianoKeys");
-    KEYS.forEach(k => {
-      const btn = document.createElement("button");
-      btn.className = "key" + (k.sharp ? " sharp" : "");
-      btn.textContent = k.n;
-      btn.onclick = () => {
-        const base = parseFloat(document.getElementById("noteSelect").value);
-        playSingleNote(selectedPreset, base * Math.pow(2, k.s / 12));
-      };
-      pianoEl.appendChild(btn);
-    });
-
-    const gridEl = document.getElementById("presetGrid");
-    function renderCards() {
-      gridEl.innerHTML = "";
-      PRESETS.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "card" + (p.id === selectedPreset.id ? " selected" : "");
-        const tagClass = p.group === "dj" ? "tag dj" : (p.group === "band" ? "tag band" : "tag");
-        card.innerHTML = `
-          <div>
-            <div class="${tagClass}">${p.cat}</div>
-            <div class="title">${p.name}</div>
-            <div class="desc">${p.desc}</div>
-          </div>
-          <div class="actions">
-            <button class="btn-play">▶ Тест</button>
-            <button class="btn-wav">💾 WAV</button>
-          </div>
-        `;
-        card.onclick = () => {
-          selectedPreset = p;
-          document.getElementById("activeName").textContent = p.name;
-          renderCards();
-        };
-        card.querySelector(".btn-play").onclick = (e) => {
-          e.stopPropagation();
-          selectedPreset = p;
-          document.getElementById("activeName").textContent = p.name;
-          renderCards();
-          playSingleNote(p, parseFloat(document.getElementById("noteSelect").value));
-        };
-        card.querySelector(".btn-wav").onclick = (e) => {
-          e.stopPropagation();
-          exportSingleWav(p);
-        };
-        gridEl.appendChild(card);
-      });
-    }
-
     document.getElementById("analyzeBtn").onclick = analyzeUploadedAudio;
-    document.getElementById("playTrackPartBtn").onclick = playExtractedPart;
-    document.getElementById("exportTrackWavBtn").onclick = exportExtractedTrackWav;
-    renderCards();
+    document.getElementById("playBtn").onclick = playComputedPart;
+    document.getElementById("exportBtn").onclick = exportComputedWav;
   </script>
 </body>
 </html>
